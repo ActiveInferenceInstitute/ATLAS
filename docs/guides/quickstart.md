@@ -37,10 +37,10 @@ source .venv/bin/activate
 ```
 
 `./gate setup` installs the optional dependencies the suite exercises, so no
-test skips; see [usage.md](usage.md) for the extra list and [gate.md](gate.md)
+test skips; see [usage.md](usage.md) for the extra list and [gate.md](../operations/gate.md)
 for every arm (`./gate` alone runs the fast arm).
 
-See [docs/usage.md](usage.md) for a usage walkthrough.
+See [docs/guides/usage.md](usage.md) for a usage walkthrough.
 
 ## Validate the metadata sidecar
 
@@ -63,11 +63,11 @@ git ls-files
 ## Contribute
 
 - Open an issue or pull request via GitHub; see
-  [CONTRIBUTING.md](../CONTRIBUTING.md).
+  [CONTRIBUTING.md](../../CONTRIBUTING.md).
 - Keep changes grounded: content must match the actual state of the
   repository, and the test suite must stay green.
 - All contributions are licensed CC-BY-4.0.
 
 ## Cite
 
-See [CITATION.cff](../CITATION.cff) or the README's citation section.
+See [CITATION.cff](../../CITATION.cff) or the README's citation section.

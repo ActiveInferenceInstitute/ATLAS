@@ -75,5 +75,5 @@ repositories, and where it does not. Every claim below refers to the code in
   the new formulas and their validation before upgrading this page.
 
 See also: [architecture](architecture.md) for the module map,
-[usage](usage.md) for runnable examples, and [overview](overview.md) for the
+[usage](../guides/usage.md) for runnable examples, and [overview](overview.md) for the
 repository's place in the Institute ecosystem.

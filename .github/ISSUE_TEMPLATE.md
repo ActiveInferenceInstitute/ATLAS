@@ -12,7 +12,7 @@ assignees: ""
 
 ## Affected file(s)
 
-<!-- e.g. README.md, docs/overview.md, .aii/config.yaml -->
+<!-- e.g. README.md, docs/architecture/overview.md, .aii/config.yaml -->
 
 ## Expected vs actual
 

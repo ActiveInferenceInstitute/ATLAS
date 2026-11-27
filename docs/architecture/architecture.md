@@ -77,12 +77,12 @@ engine:
 - Exports use a detached graph, not scalarized live records. GraphML/GEXF encode
   structured attributes as JSON and omit top-level nulls; JSON retains native
   structure. Edge and adjacency lists are also available. See
-  [usage](usage.md#serialization-and-graph-export) for partial-output semantics.
+  [usage](../guides/usage.md#serialization-and-graph-export) for partial-output semantics.
 
 ## Dependencies
 
 Core: `networkx`. Optional extras, all declared in
-[`pyproject.toml`](../pyproject.toml): `viz` (`matplotlib`, `seaborn`,
+[`pyproject.toml`](../../pyproject.toml): `viz` (`matplotlib`, `seaborn`,
 `pandas`, `plotly`, `numpy`), `obsidian` (`PyYAML`), `http` (`requests`),
 `test` (`pytest`, `pytest-cov`, `psutil`), and `dev` (`black`, `flake8`,
 `mypy`, plus the test tooling).

@@ -56,7 +56,7 @@ Landed in PR #14; the regression cases live in `tests/test_gnn_conformance.py`.
       no GNN file found) as a clean pass, so an invalid sketch printed
       `"result": "verified"` and exited 0. The arm now requires literal `True`
       and quotes the returned value on refusal; `.github/GNN.md` and
-      `docs/gate.md` record the three-outcome contract instead of the old
+      `docs/operations/gate.md` record the three-outcome contract instead of the old
       caveat. Pin unchanged (v5.0.3).
 
 ## Gate audit fixes (2026-11-12, PR #11)
@@ -106,7 +106,7 @@ Landed in `0754b63`.
       test counts are never hand-written.
 - [x] **Documentation hub and index.** `docs/README.md` is the hub and
       `docs/documentation-index.md` (formerly `docs/index.md`) is the flat
-      index; the gate guide is `docs/gate.md`.
+      index; the gate guide is `docs/operations/gate.md`.
 - [x] **GNN conformance single-sourced.** The inline workflow heredocs became
       `scripts/gnn_conformance.py`, run identically by `./gate gnn` and by the
       `gnn-conformance` job.
@@ -132,7 +132,7 @@ Landed in `0754b63`.
 - [x] **Test hygiene.** `tests/run_single_test.py` no longer exposes `test_*`
       functions that return booleans, removing the pytest collection warning.
 - [x] **Applied active inference framing documented.**
-      `docs/applied-active-inference.md` states the inquiry loop as
+      `docs/architecture/applied-active-inference.md` states the inquiry loop as
       implemented, where it matches the active inference framing, and where it
       does not (lexical heuristics, no free energy, no calibration claim).
 - [x] **Signposting.** README, AGENTS.md, the docs index, and the sidecar link
@@ -160,10 +160,10 @@ Landed in `0754b63`.
       (renamed `docs/documentation-index.md` in PR #8, `0754b63`)
 - [x] Add this TO-DO file scoping all review findings ✓ `4e0ad77`
 - [x] Record the review pass in REVIEW_LOG_2026-08-02.md ✓ `4e0ad77`
-- [x] Add research-grounded About page — `docs/overview.md` ✓ `0bdaeb8`
-- [x] Add field-by-field .aii sidecar reference — `docs/metadata.md`
+- [x] Add research-grounded About page — `docs/architecture/overview.md` ✓ `0bdaeb8`
+- [x] Add field-by-field .aii sidecar reference — `docs/reference/metadata.md`
       ✓ `0bdaeb8`
-- [x] Add quickstart guide — `docs/quickstart.md` ✓ `0bdaeb8`
+- [x] Add quickstart guide — `docs/guides/quickstart.md` ✓ `0bdaeb8`
 - [x] Add security policy — `SECURITY.md` ✓ `fb466e7`
 - [x] Add GitHub issue and pull request templates — `.github/` ✓ `fb466e7`
 - [x] Enrich `.aii/config.yaml` to the documented `aii-sidecar/v1` schema
@@ -175,10 +175,10 @@ Landed in `0754b63`.
       add the `qa` portable task — ✓ `a5753ba`
 - [x] Wire the QA gate and conventions into README, SECURITY.md, and the
       metadata reference — ✓ `1fd4d19`
-- [x] Add architecture guide grounded in the ported code — `docs/architecture.md`
+- [x] Add architecture guide grounded in the ported code — `docs/architecture/architecture.md`
       ✓ `76ddac6`
-- [x] Add class-by-class API reference — `docs/api.md` ✓ `76ddac6`
-- [x] Add usage guide with verified code snippets — `docs/usage.md`
+- [x] Add class-by-class API reference — `docs/reference/api.md` ✓ `76ddac6`
+- [x] Add usage guide with verified code snippets — `docs/guides/usage.md`
       ✓ `76ddac6`
 - [x] Update README and existing docs for the ported codebase — ✓ `6d4cbe0`
 
@@ -191,7 +191,7 @@ Landed in `0754b63`.
       reference fork's code was verified (81 passing tests after aligning
       drifted tests), license-normalized to CC-BY-4.0, and ported; the
       fork's unverifiable documentation was not ported ✓ `f717245`
-      (see `docs/overview.md` "Reference implementation and port").
+      (see `docs/architecture/overview.md` "Reference implementation and port").
 - [x] Authoritative sidecar validation — InstituteOS validator run:
       "OK: . has a valid .aii sidecar"; doctor completeness 100%
       (standard met: True) ✓ `5d7fee2`
@@ -207,7 +207,7 @@ Landed in `0754b63`.
   fresh full-default inventory establishes the remaining work.
 - Types. `mypy` is declared in the `dev` extra but nothing configures or runs
   it, and the package is unannotated. A types arm needs a configuration
-  decision and an annotation pass first; see [`docs/gate.md`](docs/gate.md).
+  decision and an annotation pass first; see [`docs/operations/gate.md`](docs/operations/gate.md).
   Owner: the repository owner (mypy strictness baseline); blocked on that
   decision, not on tooling — `mypy` is already installed by `./gate setup`.
 - GNN sentinel semantics upstream. The pinned `validate_gnn_files`
