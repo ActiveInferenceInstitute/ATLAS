@@ -16,11 +16,11 @@ the exact command it runs; this page describes what each one covers.
 | `test` | The full test suite. | no |
 | `gnn` | Pinned GNN conformance against `.github/gnn-pin.json`. | yes |
 | `all` | `lint`, `docs`, `test` — the offline-safe set. | no |
-| `measure` | Re-measures the arms into [`_generated/GATE.md`](_generated/GATE.md). | no |
+| `measure` | Re-measures the arms into [`_generated/GATE.md`](../_generated/GATE.md). | no |
 
 With no argument the gate runs `fast`: the quick developer loop.
 
-The [Publishing member contract](workflows/publishing.md) pins the canonical
+The [Publishing member contract](../workflows/publishing.md) pins the canonical
 identity schema, checker, and GNN pin. The docs arm runs the copied lead checker
 offline, including `--verify-copy` for each pinned artifact; it does not scan a
 journal corpus or introduce another gate entry point.
@@ -37,7 +37,7 @@ CI installs once per job instead of once per arm.
 `tests/test_atlas_performance.py` carries the `slow` marker (registered in
 `pyproject.toml`), so `fast` is `pytest -m "not slow"` and `test` is plain
 `pytest`. Both arms report their own counts; the measured numbers live in
-[`_generated/GATE.md`](_generated/GATE.md), never in prose.
+[`_generated/GATE.md`](../_generated/GATE.md), never in prose.
 
 The eight formerly constructor-blocked test classes use `setup_method` and are
 ordinary pytest collection targets. Standalone callers initialize a fresh
@@ -56,9 +56,9 @@ is no types arm; adding one is a separate, evidence-backed change.
 `.flake8` selects only the fatal-error codes (`E9`, `F63`, `F7`, `F82`) over
 `src tests scripts`. The source cleanup and passing fatal-code arm do not certify
 flake8's full default selection. Historical counts in
-[`_generated/GATE.md`](_generated/GATE.md) describe their recorded source, not
+[`_generated/GATE.md`](../_generated/GATE.md) describe their recorded source, not
 the current tree; remaining style debt is tracked in
-[`../TO-DO.md`](../TO-DO.md). Do not widen the gate without a new measured baseline.
+[`../TO-DO.md`](../../TO-DO.md). Do not widen the gate without a new measured baseline.
 
 ## CI
 
@@ -79,7 +79,7 @@ installs with `pip` from `pyproject.toml` and has no `uv` lock file.
 ## GNN conformance
 
 `.github/GNN.md` records what the `gnn` arm parses. It reads the canonical pin
-[`../.github/gnn-pin.json`](../.github/gnn-pin.json) (schema
+[`../.github/gnn-pin.json`](../../.github/gnn-pin.json) (schema
 `gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
 (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`). The arm installs the pinned
@@ -98,7 +98,7 @@ checker returns the pipeline exit sentinel instead of a boolean — `2`
 (`SUCCESS_WITH_WARNINGS`) means an invalid file **or** that no GNN file was
 found, and `2` is truthy — so any other result refuses the model and quotes the
 returned value in the error. The regression cases are in
-[`../tests/test_gnn_conformance.py`](../tests/test_gnn_conformance.py).
+[`../tests/test_gnn_conformance.py`](../../tests/test_gnn_conformance.py).
 
 Because the parser install and the exemplar fetch need network access, `gnn`
 is not part of `all`. `./gate measure --include-gnn` records it when a network
@@ -112,7 +112,7 @@ that only reports the pinned version.
 ./gate measure
 ```
 
-[`_generated/GATE.md`](_generated/GATE.md) is generated: it names the host,
+[`_generated/GATE.md`](../_generated/GATE.md) is generated: it names the host,
 interpreter, and commit it was measured on, lists every arm with its wall time,
 and records the pytest counts. The docs arm fails when its arm table drifts from
 `./gate --list`, so an added or renamed arm cannot leave a stale page behind.

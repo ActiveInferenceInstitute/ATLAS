@@ -184,9 +184,9 @@ zero shows the root, and cycles remain visible among included nodes.
 
 `./gate` with no argument runs the fast arm instead: the suite without the
 `slow` marker (`tests/test_atlas_performance.py`). The suite is kept green in
-CI; with those extras installed no test skips. See [gate.md](gate.md).
+CI; with those extras installed no test skips. See [gate.md](../operations/gate.md).
 
 ## Examples
 
-See [examples/](../examples/) for runnable scripts
+See [examples/](../../examples/) for runnable scripts
 (`basic/basic_test.py`, `advanced/comprehensive_demo.py`).

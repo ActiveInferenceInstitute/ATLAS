@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_id": "lexical_exact_value_weight",
+      "value": 1.0,
+      "artifact_path": "docs/architecture/applied-active-inference.md",
+      "source": "docs/architecture/applied-active-inference.md: lexical exact value weight"
+    },
+    {
+      "claim_id": "lexical_substring_weight",
+      "value": 0.5,
+      "artifact_path": "docs/architecture/applied-active-inference.md",
+      "source": "docs/architecture/applied-active-inference.md: lexical substring weight and pattern question-kit weight"
+    },
+    {
+      "claim_id": "lexical_exact_key_weight",
+      "value": 0.3,
+      "artifact_path": "docs/architecture/applied-active-inference.md",
+      "source": "docs/architecture/applied-active-inference.md: lexical exact key weight and pattern attribute-key weight"
+    },
+    {
+      "claim_id": "lexical_key_substring_weight",
+      "value": 0.1,
+      "artifact_path": "docs/architecture/applied-active-inference.md",
+      "source": "docs/architecture/applied-active-inference.md: lexical key substring weight"
+    },
+    {
+      "claim_id": "pattern_ancestor_weight",
+      "value": 0.2,
+      "artifact_path": "docs/architecture/applied-active-inference.md",
+      "source": "docs/architecture/applied-active-inference.md: pattern ancestor weight"
+    }
+  ]
+}

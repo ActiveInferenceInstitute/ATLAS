@@ -21,5 +21,5 @@ directory. Packaging metadata lives in [`../pyproject.toml`](../pyproject.toml).
 Only `networkx` is a core dependency; the optional imports above belong to the
 `viz`, `obsidian`, and `http` extras, so import those modules only when their
 extra is installed. The module map and design are documented in
-[`../docs/architecture.md`](../docs/architecture.md); the class-by-class API
-surface in [`../docs/api.md`](../docs/api.md).
+[`../docs/architecture.md`](../docs/architecture/architecture.md); the class-by-class API
+surface in [`../docs/api.md`](../docs/reference/api.md).
