@@ -11,7 +11,7 @@ relationships, without requiring shared schemas across domains.
 The Institute's public [Open Source Map](https://activeinference.institute/knowledge/)
 classifies ATLAS as a *project materials repository* within the
 *open-source projects* family. For context, see
-[docs/overview.md](docs/overview.md).
+[docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## Contents
 
@@ -86,12 +86,12 @@ for r in results:
     print(r["id"], r["type"], r["relevance_score"])
 ```
 
-See [docs/usage.md](docs/usage.md) for a full walkthrough.
+See [docs/guides/usage.md](docs/guides/usage.md) for a full walkthrough.
 
 ## Tests
 
 The repository has one gate with separately runnable arms — see
-[`docs/gate.md`](docs/gate.md):
+[`docs/operations/gate.md`](docs/operations/gate.md):
 
 ```bash
 ./gate setup   # one environment for the lint and test arms
@@ -107,17 +107,17 @@ memory-instrumentation tests run instead of skipping.
 
 - [Documentation hub](docs/README.md) and [documentation index](docs/documentation-index.md)
   — every long-lived document in one place.
-- [About ATLAS](docs/overview.md) — classification, status, and ecosystem
+- [About ATLAS](docs/architecture/overview.md) — classification, status, and ecosystem
   context.
-- [Architecture](docs/architecture.md) — module map and design.
-- [API reference](docs/api.md) — public API, class by class.
-- [Usage](docs/usage.md) — install and walkthrough.
-- [Applied active inference](docs/applied-active-inference.md) — where the
+- [Architecture](docs/architecture/architecture.md) — module map and design.
+- [API reference](docs/reference/api.md) — public API, class by class.
+- [Usage](docs/guides/usage.md) — install and walkthrough.
+- [Applied active inference](docs/architecture/applied-active-inference.md) — where the
   inquiry loop matches the active inference framing and where it does not.
-- [Metadata reference](docs/metadata.md) — the `.aii` sidecar, field by
+- [Metadata reference](docs/reference/metadata.md) — the `.aii` sidecar, field by
   field.
-- [Quickstart](docs/quickstart.md) — repository quickstart.
-- [The gate](docs/gate.md) — arms, CI mapping, and the measured per-arm page.
+- [Quickstart](docs/guides/quickstart.md) — repository quickstart.
+- [The gate](docs/operations/gate.md) — arms, CI mapping, and the measured per-arm page.
 - [src/README.md](src/README.md) and [tests/README.md](tests/README.md) —
   folder guides for the package and test trees. The measured per-arm numbers
   live in [docs/_generated/GATE.md](docs/_generated/GATE.md).
@@ -157,7 +157,7 @@ Before opening a pull request, run the gate:
 `all` is lint, documentation QA, and the full test suite. The `gnn` arm
 (`./gate gnn`) additionally needs network access and runs in its own CI job.
 Every arm runs from one entry point and CI calls the same arms; see
-[`docs/gate.md`](docs/gate.md) and the badge above.
+[`docs/operations/gate.md`](docs/operations/gate.md) and the badge above.
 
 ## Provenance
 
@@ -166,7 +166,7 @@ The initial implementation was ported from the public reference fork
 distributed under this repository's CC-BY-4.0 license. The fork's own
 documentation was not ported: its claims (version/status headers, an
 aspirational Web UI and REST API, and assessment artifacts) were unverified
-relative to its code. See [docs/overview.md](docs/overview.md) and
+relative to its code. See [docs/architecture/overview.md](docs/architecture/overview.md) and
 [REVIEW_LOG_2026-08-02.md](REVIEW_LOG_2026-08-02.md).
 
 ## License
@@ -204,4 +204,4 @@ Machine-readable citation metadata is available in
 
 ATLAS carries no generative-model specification and no ontology mapping; the
 surfaces above own those contracts. See
-[docs/applied-active-inference.md](docs/applied-active-inference.md).
+[docs/architecture/applied-active-inference.md](docs/architecture/applied-active-inference.md).

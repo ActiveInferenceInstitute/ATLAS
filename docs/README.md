@@ -9,14 +9,14 @@ before you commit.
 | Entry | Use it for |
 | --- | --- |
 | [`documentation-index.md`](documentation-index.md) | The flat index of every long-lived document in the repository. |
-| [`overview.md`](overview.md) | What ATLAS is, its classification and status, ecosystem context, and license. |
-| [`quickstart.md`](quickstart.md) | Clone, inspect, validate, and contribute. |
-| [`gate.md`](gate.md) | The gate: one entry point for lint, docs, fast, full, and GNN conformance checks. |
-| [`architecture.md`](architecture.md) | Module map and design of the `atlas` package. |
-| [`api.md`](api.md) | Public API, class by class. |
-| [`usage.md`](usage.md) | Install, quick start, and a walkthrough with verified snippets. |
-| [`applied-active-inference.md`](applied-active-inference.md) | Where the inquiry loop matches the active inference framing and where it does not. |
-| [`metadata.md`](metadata.md) | The `.aii` sidecar, field by field, against the InstituteOS schema. |
+| [`overview.md`](architecture/overview.md) | What ATLAS is, its classification and status, ecosystem context, and license. |
+| [`quickstart.md`](guides/quickstart.md) | Clone, inspect, validate, and contribute. |
+| [`gate.md`](operations/gate.md) | The gate: one entry point for lint, docs, fast, full, and GNN conformance checks. |
+| [`architecture.md`](architecture/architecture.md) | Module map and design of the `atlas` package. |
+| [`api.md`](reference/api.md) | Public API, class by class. |
+| [`usage.md`](guides/usage.md) | Install, quick start, and a walkthrough with verified snippets. |
+| [`applied-active-inference.md`](architecture/applied-active-inference.md) | Where the inquiry loop matches the active inference framing and where it does not. |
+| [`metadata.md`](reference/metadata.md) | The `.aii` sidecar, field by field, against the InstituteOS schema. |
 
 ## How the tree is organised
 
@@ -40,4 +40,8 @@ That arm runs [`../scripts/docs_qa.py`](../scripts/docs_qa.py) — trailing
 whitespace, relative links and in-file anchors in markdown, and YAML
 parseability of `.aii/config.yaml` and `CITATION.cff` — and then checks that
 [`_generated/GATE.md`](_generated/GATE.md) still matches the gate's arm list.
-CI runs the same arm; see [`gate.md`](gate.md).
+CI runs the same arm; see [`gate.md`](operations/gate.md).
+
+## Manuscript
+
+[Paper source and template render instructions](manuscript/README.md).

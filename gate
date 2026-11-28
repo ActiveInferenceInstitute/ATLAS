@@ -13,7 +13,7 @@
 #
 # With no argument the fast arm runs: the quick developer loop.
 # PYTHON overrides the interpreter; otherwise .venv/bin/python is used when
-# present, else python3. See docs/gate.md.
+# present, else python3. See docs/operations/gate.md.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 

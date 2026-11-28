@@ -1,0 +1,30 @@
+paper:
+  title: "Inspectable inquiry and graph-backed knowledge organization with ATLAS"
+  subtitle: "A software methods report"
+
+authors:
+  - name: "Active Inference Institute"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/ATLAS"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+  license: "CC-BY-4.0"
+
+keywords:
+  - "knowledge management"
+  - "graph representation"
+  - "query lifecycle"
+  - "lexical discovery"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
