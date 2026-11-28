@@ -86,7 +86,7 @@ generative-model notation and no ontology mapping.
 - Generative-model specification: GNN —
   <https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation>,
   integration guides at `docs/gnn/integration/` in the pinned revision
-  `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` (v5.1.0).
+  `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` (v5.2.0).
 - Shared controlled vocabulary: Active_Inference_Ontology —
   <https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology>.
 - Domain ontology for scientific ecosystems: AEOS —
