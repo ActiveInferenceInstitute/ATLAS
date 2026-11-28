@@ -13,8 +13,8 @@ The canonical pin is [`.github/gnn-pin.json`](gnn-pin.json), schema
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.1.0` |
-| `revision` | `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` |
+| `tag` | `v5.2.0` |
+| `revision` | `a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749` |
 
 The arm requires GNN v5.1.0 or later, reads the exact commit and release from
 the pin, and installs the parser with `--no-deps` plus its runtime modules.
@@ -24,9 +24,9 @@ the repository's GNN sketches.
 
 Reuse of an existing install is bound to the pin's provenance, not its version
 string. PEP 610 `direct_url.json` must name the pinned repository and the pinned
-commit (`75c834bd…`); a distribution without that file (a wheel from an index),
+commit (`a9ab7fd5…`); a distribution without that file (a wheel from an index),
 a different repository, or a different commit forces a
-`--force-reinstall` of the pinned spec — `__version__ == "5.1.0"` alone is not
+`--force-reinstall` of the pinned spec — `__version__ == "5.2.0"` alone is not
 accepted, because another commit or a fork can report the same version.
 `--no-install` applies the same requirement and fails instead of keeping an
 already-importable but different parser. Provenance binds where the
