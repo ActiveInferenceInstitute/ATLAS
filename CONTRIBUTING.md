@@ -20,7 +20,7 @@ ATLAS is a public repository stewarded by the
   verified against the repository or the Institute's public sources.
 - Code changes must keep the gate green. Install once with `./gate setup`, then
   run `./gate all` (lint, documentation QA, full test suite) and fix anything it
-  reports; see [`docs/gate.md`](docs/gate.md).
+  reports; see [`docs/operations/gate.md`](docs/operations/gate.md).
 - Follow the existing structure and conventions of the repository, and keep
   changes proportionate to the content they describe.
 

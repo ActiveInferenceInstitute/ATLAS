@@ -20,14 +20,14 @@ tree is for and how to verify it — is [`README.md`](README.md).
 | Document | Description |
 | --- | --- |
 | [`README.md`](README.md) | Documentation hub: tree layout and verification. |
-| [`overview.md`](overview.md) | What ATLAS is: classification, current status, ecosystem context, and license. |
-| [`architecture.md`](architecture.md) | Module map and design of the ATLAS package. |
-| [`api.md`](api.md) | Public API, class by class. |
-| [`usage.md`](usage.md) | Install, quick start, and walkthrough. |
-| [`applied-active-inference.md`](applied-active-inference.md) | The inquiry loop against the active inference framing: what matches, what does not. |
-| [`metadata.md`](metadata.md) | The `.aii` sidecar, field by field, against the InstituteOS schema. |
-| [`quickstart.md`](quickstart.md) | Repository quickstart (clone, inspect, validate, contribute). |
-| [`gate.md`](gate.md) | The gate: arms, CI mapping, and how to refresh the measured page. |
+| [`overview.md`](architecture/overview.md) | What ATLAS is: classification, current status, ecosystem context, and license. |
+| [`architecture.md`](architecture/architecture.md) | Module map and design of the ATLAS package. |
+| [`api.md`](reference/api.md) | Public API, class by class. |
+| [`usage.md`](guides/usage.md) | Install, quick start, and walkthrough. |
+| [`applied-active-inference.md`](architecture/applied-active-inference.md) | The inquiry loop against the active inference framing: what matches, what does not. |
+| [`metadata.md`](reference/metadata.md) | The `.aii` sidecar, field by field, against the InstituteOS schema. |
+| [`quickstart.md`](guides/quickstart.md) | Repository quickstart (clone, inspect, validate, contribute). |
+| [`gate.md`](operations/gate.md) | The gate: arms, CI mapping, and how to refresh the measured page. |
 | [`workflows/publishing.md`](workflows/publishing.md) | ATLAS's Publishing contract pointer, member facts, and pinned artifact digests. |
 
 ## Gate and CI
@@ -55,7 +55,7 @@ tree is for and how to verify it — is [`README.md`](README.md).
 
 - [`../.aii/config.yaml`](../.aii/config.yaml) — InstituteOS metadata sidecar
   (description, license, citation, capabilities, portable tasks); documented in
-  the [`metadata.md`](metadata.md) reference.
+  the [`metadata.md`](reference/metadata.md) reference.
 
 ## External references
 
@@ -70,3 +70,15 @@ tree is for and how to verify it — is [`README.md`](README.md).
   controlled vocabulary of active inference concepts
 - [AEOS](https://github.com/ActiveInferenceInstitute/AEOS) — Active Entity
   Ontology for Science
+
+## Manuscript
+
+- [`manuscript/00_abstract.md`](manuscript/00_abstract.md)
+- [`manuscript/01_introduction.md`](manuscript/01_introduction.md)
+- [`manuscript/02_methods.md`](manuscript/02_methods.md)
+- [`manuscript/03_results.md`](manuscript/03_results.md)
+- [`manuscript/04_reproducibility.md`](manuscript/04_reproducibility.md)
+- [`manuscript/99_references.md`](manuscript/99_references.md)
+- [`manuscript/AGENTS.md`](manuscript/AGENTS.md)
+- [`manuscript/README.md`](manuscript/README.md)
+- [`manuscript/preamble.md`](manuscript/preamble.md)

@@ -23,7 +23,7 @@ Both the parser install and the exemplar fetch need network access, so this
 arm is not part of ``./gate all``. Pass ``--no-install`` to use a parser that
 is already installed at the pinned version.
 
-Exit code is non-zero on any failure. See ``docs/gate.md`` and
+Exit code is non-zero on any failure. See ``docs/operations/gate.md`` and
 ``.github/GNN.md``.
 """
 

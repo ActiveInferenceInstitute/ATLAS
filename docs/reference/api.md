@@ -2,7 +2,7 @@
 
 Public API of the `atlas` package (version 1.0.0, license CC-BY-4.0), as
 implemented in `src/atlas/`. This reference describes the source contracts;
-see [architecture.md](architecture.md) for the module map.
+see [architecture.md](../architecture/architecture.md) for the module map.
 
 ## Package exports (`src/atlas/__init__.py`)
 
@@ -145,7 +145,7 @@ and excludes them from `vault.notes`.
 
 Note identity is vault-qualified and source ownership is persisted. Import,
 refresh and partial export semantics are detailed in
-[usage](usage.md#obsidian-ownership-and-sync).
+[usage](../guides/usage.md#obsidian-ownership-and-sync).
 
 ## `utils.helpers`
 

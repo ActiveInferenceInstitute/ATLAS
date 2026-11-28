@@ -52,7 +52,7 @@ Install the one environment, then run the gate and fix anything it reports:
 ```
 
 `all` is the lint arm, the docs arm, and the full test suite; see
-[`docs/gate.md`](docs/gate.md). Every arm runs from `./gate` and CI
+[`docs/operations/gate.md`](docs/operations/gate.md). Every arm runs from `./gate` and CI
 (`.github/workflows/gate.yml`) calls the same arms — never add a second copy of
 a command to a workflow or a doc. The docs arm checks trailing whitespace,
 relative links and same-file/cross-file heading anchors in markdown, and YAML parseability of
@@ -75,8 +75,8 @@ Measured numbers (per-arm wall time, test counts) are generated into
   `numpy`, `matplotlib`, `seaborn`, `pandas`, and `plotly` are the `viz`
   extra, `PyYAML` is `obsidian`, `requests` is `http`, and the suite tooling
   is `test`/`dev`.
-- Public API changes must be reflected in `docs/api.md` and
-  `docs/usage.md`.
+- Public API changes must be reflected in `docs/reference/api.md` and
+  `docs/guides/usage.md`.
 
 ## Ecosystem
 
@@ -92,13 +92,13 @@ generative-model notation and no ontology mapping.
 - Domain ontology for scientific ecosystems: AEOS —
   <https://github.com/ActiveInferenceInstitute/AEOS>.
 - The inquiry-loop framing and its limits are documented in
-  `docs/applied-active-inference.md`; do not strengthen its claims without
+  `docs/architecture/applied-active-inference.md`; do not strengthen its claims without
   evidence from the code.
 
 ## Metadata conventions
 
 - The `.aii` sidecar follows the InstituteOS `aii-sidecar/v1` schema; see
-  `docs/metadata.md` and the InstituteOS schema documentation. Only change
+  `docs/reference/metadata.md` and the InstituteOS schema documentation. Only change
   it with values true of this repository.
 - License is CC-BY-4.0; contributions are licensed accordingly (see
   `CONTRIBUTING.md`).
