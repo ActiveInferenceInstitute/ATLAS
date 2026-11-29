@@ -21,8 +21,8 @@ items are listed at the end.
   verifies the installed repository and commit, then requires a literal
   `True` from the type checker. It uses the exact pinned upstream exemplar
   when the reader finds no local models.
-- [ ] After accepting the Publishing lead's pin update, verify the member
-  pin and its digest again against the lead's published revision.
+- [x] Verified the member GNN v5.3.0 pin and SHA-256 against the accepted
+  Publishing lead revision. [Lead custody](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/cb693194e2621f427b0666c2549f1d7cd3fc6e96/docs/workflows/publishing.md#the-drift-test)
 
 ## Local source repairs (2026-11-13)
 
