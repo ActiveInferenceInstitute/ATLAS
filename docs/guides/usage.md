@@ -4,7 +4,7 @@ How to install and use the ATLAS knowledge management system.
 
 ## Installation
 
-ATLAS requires Python 3.11+ and uses a `src/` layout with packaging metadata
+ATLAS requires Python 3.12+ and uses a `src/` layout with packaging metadata
 in `pyproject.toml`:
 
 ```bash
@@ -27,7 +27,7 @@ Optional extras:
 
 ```bash
 pip install -e ".[viz]"
-pip install -e ".[test,viz,obsidian]"   # what ./gate setup installs
+pip install -e ".[dev,viz,obsidian]"   # what ./gate setup installs
 ```
 
 ## Quick start
