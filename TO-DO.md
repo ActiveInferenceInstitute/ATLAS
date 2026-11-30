@@ -23,6 +23,9 @@ items are listed at the end.
   when the reader finds no local models.
 - [x] Verified the member GNN v5.3.0 pin and SHA-256 against the accepted
   Publishing lead revision. [Lead custody](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/cb693194e2621f427b0666c2549f1d7cd3fc6e96/docs/workflows/publishing.md#the-drift-test)
+- [x] Advanced the member GNN pin to v5.4.0, byte-identical to the Publishing
+  lead pin at [`d9b8f273`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/d9b8f2737de04c1565b081ad6332c4130091a46a/.github/gnn-pin.json)
+  (SHA-256 `874277cb…`), and recorded the new digest in the drift test.
 
 ## Local source repairs (2026-11-13)
 
