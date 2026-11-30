@@ -65,7 +65,7 @@ tree is for and how to verify it — is [`README.md`](README.md).
 - [Repository on GitHub](https://github.com/ActiveInferenceInstitute/ATLAS)
 - [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) —
   notation and pipeline for active inference generative models; see the
-  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/8db7dab691a9707854f7aa9622b3e2c269383332/docs/gnn/integration)
+  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/docs/gnn/integration)
 - [Active_Inference_Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology) —
   controlled vocabulary of active inference concepts
 - [AEOS](https://github.com/ActiveInferenceInstitute/AEOS) — Active Entity
