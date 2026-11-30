@@ -57,7 +57,7 @@ GNN task; see [`TO-DO.md`](TO-DO.md) for that dependency and open optional items
 
 ## Installation
 
-Python 3.11+:
+Use Python 3.12 or later.
 
 ```bash
 git clone https://github.com/ActiveInferenceInstitute/ATLAS.git
@@ -114,6 +114,7 @@ memory-instrumentation tests run instead of skipping.
 - [Usage](docs/guides/usage.md) — install and walkthrough.
 - [Applied active inference](docs/architecture/applied-active-inference.md) — where the
   inquiry loop matches the active inference framing and where it does not.
+- [Manuscript source and rendering](docs/manuscript/README.md).
 - [Metadata reference](docs/reference/metadata.md) — the `.aii` sidecar, field by
   field.
 - [Quickstart](docs/guides/quickstart.md) — repository quickstart.
@@ -148,7 +149,8 @@ memory-instrumentation tests run instead of skipping.
 
 ## Quality gate
 
-Before opening a pull request, run the gate:
+Before opening a pull request, run the gate. Its documentation arm requires
+`ruby` on `PATH` with the YAML and date libraries.
 
 ```bash
 ./gate all

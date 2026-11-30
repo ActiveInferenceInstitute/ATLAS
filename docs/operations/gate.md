@@ -30,7 +30,9 @@ journal corpus or introduce another gate entry point.
 The gate resolves one interpreter — `$PYTHON` if set, else `.venv/bin/python`
 when it exists, else `python3` — and every arm uses it. `./gate setup` is the
 only install step; the `lint` and `test` arms both use what it leaves behind, so
-CI installs once per job instead of once per arm.
+CI installs once per job instead of once per arm. The `docs` arm also runs
+Ruby to check YAML and CFF. For `docs` and `all`, put `ruby` on `PATH` with
+the YAML and date libraries.
 
 ## Selection
 
@@ -66,8 +68,8 @@ the current tree; remaining style debt is tracked in
 
 | Job key | Display name | Runs |
 | --- | --- | --- |
-| `gate` | `gate (python 3.11)` / `gate (python 3.14)` | `./gate setup`, `./gate lint`, `./gate test` — one checkout, one install |
-| `docs` | `docs` | `./gate docs` on the runner's Python; no install step |
+| `gate` | `gate (python 3.12)`, `gate (python 3.13)`, `gate (python 3.14)` | `./gate setup`, `./gate lint`, `./gate test` — one checkout, one install |
+| `docs` | `docs` | `./gate docs` with the runner's Python and Ruby |
 | `gnn-conformance` | `gnn conformance (pinned)` | `./gate gnn` on Python 3.12 |
 
 Actions are pinned to `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`
