@@ -196,7 +196,7 @@ Machine-readable citation metadata is available in
 - GNN — notation and pipeline for specifying, validating, and executing
   active inference generative models:
   <https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation>
-  ([integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/8db7dab691a9707854f7aa9622b3e2c269383332/docs/gnn/integration);
+  ([integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/docs/gnn/integration);
   [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/integration/downstream_adoption.md)
   for repositories that consume the notation)
 - Active_Inference_Ontology — controlled vocabulary of active inference
