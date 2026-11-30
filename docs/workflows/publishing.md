@@ -27,14 +27,15 @@ Copied unchanged from ActiveInferenceJournal at
 - [`scripts/gate/identity.py`](../../scripts/gate/identity.py) — canonical checker.
 
 The original [GNN pin](../../.github/gnn-pin.json) copied the lead's v5.1.0
-pin. The current copy follows the published v5.3.0 pin from ActiveInferenceJournal.
+pin. The current copy is byte-identical to the published v5.4.0 pin at ActiveInferenceJournal
+[`d9b8f273`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/d9b8f2737de04c1565b081ad6332c4130091a46a/.github/gnn-pin.json).
 Use the accepted lead revision's recorded digest when advancing this copy and
 retain the member conformance arm. [Accepted lead custody](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/cb693194e2621f427b0666c2549f1d7cd3fc6e96/docs/workflows/publishing.md#the-drift-test)
 
 ```text
 record-identity.schema.json  84f6c4df6efc3f15f0d8a9a05c8aabd0cbdc08b0f4feac5fcc8ae860a81e306b
 identity.py  847328ff163fa90c869495164869caf4e83313748e8a444dbab8d4e459b11074
-gnn-pin.json  b7b8f962787eb2818f0ae86c8e46fc67e58374cd4b7655454c287cec2e7dbe70
+gnn-pin.json  874277cb2a2be9bf54aa897b334398f945500ce6009fd54964c03fd9c5da12ba
 ```
 
 ## Verification and scope
