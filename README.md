@@ -30,8 +30,9 @@ classifies ATLAS as a *project materials repository* within the
 
 ## Status
 
-Active, released as v1.0.0. The core engine, entities, patterns, queries, and
-interfaces run locally and offline with only `networkx` installed. The optional
+ATLAS is active. The [package metadata](pyproject.toml) declares version
+`1.0.0`. The core engine, entities, patterns, queries, and interfaces run
+locally and offline with only `networkx` installed. The optional
 `viz`, `obsidian`, and `http` extras add visualization, vault import/export, and
 an HTTP client; the tests that use them skip when the extra is absent. The GNN
 conformance arm (`./gate gnn`) installs the parser pinned in
