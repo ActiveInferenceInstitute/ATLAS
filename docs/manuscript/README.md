@@ -9,8 +9,8 @@ the operating guides.
 
 ## Render and validate
 
-Run from a disposable checkout of this repository with Git, uv, a supported Python,
-Pandoc, XeLaTeX, latexmk, and the [template TeX dependencies](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md).
+Run from a disposable checkout of this repository. Install Git, uv, Python 3.14
+or newer for the renderer, Pandoc, XeLaTeX, latexmk, and the [template TeX dependencies](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md).
 The [pinned renderer](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
 discovers this `docs/manuscript/` and writes reports under `output/`.
 
