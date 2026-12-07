@@ -26,6 +26,9 @@ items are listed at the end.
 - [x] Advanced the member GNN pin to v5.4.0, byte-identical to the Publishing
   lead pin at [`d9b8f273`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/d9b8f2737de04c1565b081ad6332c4130091a46a/.github/gnn-pin.json)
   (SHA-256 `874277cb…`), and recorded the new digest in the drift test.
+- [x] Advanced the member GNN pin to v6.0.0, byte-identical to the Publishing
+  lead pin at [`e8c3487d`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/e8c3487d22e5f02d1e269dc7ec3fdcca84b1297b/.github/gnn-pin.json)
+  (SHA-256 `b9089b65…`), and recorded the new digest in the drift test.
 
 ## Local source repairs (2026-11-13)
 
