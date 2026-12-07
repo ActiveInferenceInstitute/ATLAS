@@ -98,7 +98,7 @@ The repository has one gate with separately runnable arms — see
 ./gate setup   # one environment for the lint and test arms
 ./gate         # fast arm: the suite without the `slow` marker
 ./gate test    # full suite
-./gate all     # lint, docs, test
+./gate all     # lint, types, docs, test
 ```
 
 The gate installs the optional extras, so the visualization, Obsidian, and

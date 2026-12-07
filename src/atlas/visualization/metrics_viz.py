@@ -79,8 +79,8 @@ class MetricsVisualizer:
                     :len(component_counts)
                 ]
                 ax1.pie(
-                    component_counts.values(),
-                    labels=component_counts.keys(),
+                    list(component_counts.values()),
+                    labels=list(component_counts.keys()),
                     colors=colors,
                     autopct='%1.1f%%',
                     startangle=90

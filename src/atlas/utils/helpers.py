@@ -108,7 +108,7 @@ def flatten_dict(
     Returns:
         Flattened dictionary
     """
-    items = []
+    items: List[tuple[str, Any]] = []
 
     for key, value in data.items():
         new_key = f"{parent_key}{sep}{key}" if parent_key else key
@@ -132,7 +132,7 @@ def unflatten_dict(data: Dict[str, Any], sep: str = '.') -> Dict[str, Any]:
     Returns:
         Nested dictionary
     """
-    result = {}
+    result: Dict[str, Any] = {}
 
     for key, value in data.items():
         keys = key.split(sep)
