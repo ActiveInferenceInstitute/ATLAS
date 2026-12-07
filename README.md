@@ -129,7 +129,7 @@ memory-instrumentation tests run instead of skipping.
 | Path | Description |
 | --- | --- |
 | `src/atlas/` | The ATLAS package (engine, entities, patterns, queries, interfaces, integrations, visualization, utils). |
-| `tests/` | Test suite (kept green in CI; optional-dependency tests skip without extras). |
+| `tests/` | Test suite (kept green by `./gate all`; optional-dependency tests skip without extras). |
 | `examples/` | Runnable examples (basic, advanced). |
 | `pyproject.toml` | Packaging metadata, dependency extras, and pytest configuration. |
 | [README.md](README.md) | This overview. |
