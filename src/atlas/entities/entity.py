@@ -92,7 +92,7 @@ class Entity:
             logger.debug(f"Added attribute {key} to entity {self.id}")
             return True
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to add attribute {key} to entity {self.id}: {e}"
             )
@@ -108,7 +108,7 @@ class Entity:
                 logger.debug(f"Removed attribute {key} from entity {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to remove attribute {key} from entity {self.id}: {e}"
             )
@@ -140,7 +140,7 @@ class Entity:
                 logger.debug(f"Added pattern {pattern_id} to entity {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to add pattern {pattern_id} to entity {self.id}: {e}"
             )
@@ -158,7 +158,7 @@ class Entity:
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to remove pattern {pattern_id} "
                 f"from entity {self.id}: {e}"
@@ -253,6 +253,8 @@ class Entity:
             self._pending_rfis.remove(rfi_id)
             logger.info(f"Resolved RFI {rfi_id} for entity {self.id}")
             return True
+        # Boundary: a failed write of any kind leaves the RFI pending and
+        # reports False (tests/test_entity_rfi_regressions.py).
         except Exception as e:
             logger.error(
                 f"Failed to resolve RFI {rfi_id} for entity {self.id}: {e}"

@@ -30,6 +30,15 @@ items are listed at the end.
   lead pin at [`e8c3487d`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/e8c3487d22e5f02d1e269dc7ec3fdcca84b1297b/.github/gnn-pin.json)
   (SHA-256 `b9089b65…`), and recorded the new digest in the drift test.
 
+## Failure reporting (2026-12-07)
+
+- [x] `entities/` and `patterns/` mutators no longer wrap their bodies in
+  `except Exception`: they catch only invalid-input errors (TypeError,
+  ValueError, regex errors; ArithmeticError in the `PatternEngine` analyses)
+  and let programming errors propagate. `Entity.resolve_rfi` keeps its
+  documented catch-all. Contract: `docs/reference/api.md#failure-reporting-in-entities-and-patterns`;
+  tests: `tests/test_error_propagation_regressions.py`.
+
 ## Local source repairs (2026-11-13)
 
 - [x] Preserve repeated relationship occurrences and explicit edges across record
