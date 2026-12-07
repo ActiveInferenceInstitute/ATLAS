@@ -48,6 +48,18 @@ Replacing owned relationships preserves manual occurrences, including identical
 types. An empty list withdraws that owner's occurrences; a missing endpoint
 returns `False` without replacing the previous owned set.
 
+## Failure reporting in `entities` and `patterns`
+
+Mutators and analyses in `entities.entity`, `entities.attribute`,
+`patterns.pattern` and `patterns.pattern_engine` that return `bool` (or an
+empty result) report **invalid input** that way: an unhashable key, a value a
+validation rule cannot compare, an invalid validation regex, or (for the
+`PatternEngine` analyses) an arithmetic error. Any other exception, such as an
+`AttributeError` from corrupted state or an error raised by a subclass
+override, propagates to the caller instead of becoming `False`.
+`Entity.resolve_rfi` is the one boundary that still converts every failure
+of its attribute write to `False`, leaving the request pending.
+
 ## `entities.entity`
 
 ### `Entity`

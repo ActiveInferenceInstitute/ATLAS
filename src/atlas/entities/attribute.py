@@ -6,6 +6,7 @@ carrying Reference IDs and their own attributes and patterns.
 """
 
 import logging
+import re
 from typing import Dict, List, Any, Optional, Set
 from datetime import datetime
 import uuid
@@ -128,7 +129,7 @@ class Attribute(Entity):
             logger.debug(f"Updated value for attribute {self.id}")
             return True
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to set value for attribute {self.id}: {e}")
             return False
 
@@ -153,7 +154,7 @@ class Attribute(Entity):
                     )
                     return False
             return True
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Validation error for attribute {self.id}: {e}")
             return False
 
@@ -189,7 +190,6 @@ class Attribute(Entity):
 
             elif rule_name == "pattern":
                 if isinstance(value, str):
-                    import re
                     pattern = rule_config.get("regex")
                     if pattern is not None:
                         return re.match(pattern, value) is not None
@@ -202,7 +202,7 @@ class Attribute(Entity):
             # Default: rule passes
             return True
 
-        except Exception as e:
+        except (TypeError, ValueError, re.error) as e:
             logger.error(f"Error applying validation rule {rule_name}: {e}")
             return False
 
@@ -225,7 +225,7 @@ class Attribute(Entity):
                 f"Added validation rule '{rule_name}' to attribute {self.id}"
             )
             return True
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to add validation rule to attribute {self.id}: {e}"
             )
@@ -242,7 +242,7 @@ class Attribute(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to remove validation rule from attribute {self.id}: "
                 f"{e}"
@@ -269,7 +269,7 @@ class Attribute(Entity):
             self.linked_attributes.add(attribute_id)
             logger.debug(f"Linked attribute {self.id} to {attribute_id}")
             return True
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to link attribute {self.id} to {attribute_id}: {e}"
             )
@@ -285,7 +285,7 @@ class Attribute(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to unlink attribute {self.id} from "
                 f"{attribute_id}: {e}"
