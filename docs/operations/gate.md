@@ -90,8 +90,8 @@ installs with `pip` from `pyproject.toml` and has no `uv` lock file.
 `.github/GNN.md` records what the `gnn` arm parses. It reads the canonical pin
 [`../.github/gnn-pin.json`](../../.github/gnn-pin.json) (schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`). The arm installs the pinned
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`). The arm installs the pinned
 parser with `--no-deps` plus the runtime modules it imports, and verifies what
 is installed against the pin: the version must match `tag`, and PEP 610
 `direct_url.json` must name the pinned repository and commit. An existing
