@@ -442,7 +442,7 @@ class GraphVisualizer:
 
             self.atlas_engine.reconcile_graph()
             # Count component types
-            type_counts = {}
+            type_counts: Dict[str, int] = {}
             for node in self.atlas_engine.graph.nodes():
                 node_data = self.atlas_engine.graph.nodes[node]
                 node_type = node_data.get('node_type', 'unknown')
@@ -573,7 +573,7 @@ class GraphVisualizer:
                 }
 
             # Node type distribution
-            type_counts = {}
+            type_counts: Dict[str, int] = {}
             for node in graph.nodes():
                 node_data = graph.nodes[node]
                 node_type = node_data.get('node_type', 'unknown')

@@ -62,9 +62,9 @@ def test_gate_lists_every_supported_arm():
     arms = dict(line.split("\t", 1) for line in result.stdout.splitlines())
 
     assert set(arms) == {
-        "setup", "lint", "docs", "fast", "test", "gnn", "all", "measure"
+        "setup", "lint", "types", "docs", "fast", "test", "gnn", "all", "measure"
     }
     assert arms["all"] == " && ".join(
-        arms[arm] for arm in ("lint", "docs", "test")
+        arms[arm] for arm in ("lint", "types", "docs", "test")
     )
     assert arms["measure"].endswith(" scripts/gate_metrics.py")

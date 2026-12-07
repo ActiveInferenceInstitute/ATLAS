@@ -57,8 +57,8 @@ class ATLASEngine:
         # Explicit calls remain ordered and mutable; declarations are separate.
         self.relationships: Dict[str, List[tuple]] = defaultdict(list)
         self._owned_relationships: Dict[str, List[tuple]] = {}
-        self._managed_edges = set()
-        self._declared_edges = {}
+        self._managed_edges: set[tuple[str, str]] = set()
+        self._declared_edges: Dict[tuple[str, str], None] = {}
 
         # Performance and quality metrics
         self.metrics = {
@@ -97,7 +97,7 @@ class ATLASEngine:
                     if node_id not in self.graph:
                         self._replace_node(node_id, node_type, data)
 
-            declared = {}
+            declared: Dict[tuple[str, str], None] = {}
             for pattern_id, data in self.patterns.items():
                 for key in ('parents', 'children'):
                     if key in data:

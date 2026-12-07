@@ -82,7 +82,7 @@ class PatternEngine:
 
     def _reconcile_hierarchy(self) -> None:
         """Reconcile current declarations without rewriting their owners."""
-        edges = set()
+        edges: Set[Tuple[str, str]] = set()
         for pattern_id, pattern in self.patterns.items():
             edges.update(
                 (parent_id, pattern_id)
@@ -176,7 +176,8 @@ class PatternEngine:
             return 0.0
 
         try:
-            cache_key = tuple(sorted((pattern1_id, pattern2_id)))
+            first, second = sorted((pattern1_id, pattern2_id))
+            cache_key = (first, second)
             pattern1 = self.patterns[cache_key[0]]
             pattern2 = self.patterns[cache_key[1]]
 
