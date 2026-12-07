@@ -64,6 +64,12 @@ the current tree; remaining style debt is tracked in
 
 ## CI
 
+**Hosted CI is currently unavailable.** GitHub Actions is turned off for the
+ActiveInferenceInstitute organization, so the workflow does not run and a
+hosted run is not evidence. The evidence for a change is a local `./gate all`
+(plus `./gate gnn` when the pin or a sketch changes). The workflow stays as
+the contract for when hosted CI returns.
+
 `.github/workflows/gate.yml` is the only workflow:
 
 | Job key | Display name | Runs |
