@@ -4,11 +4,12 @@
 #
 #   ./gate setup    install the one environment the other arms use
 #   ./gate lint     flake8 (fatal-error codes, see .flake8)
+#   ./gate types    mypy over src/
 #   ./gate docs     documentation QA gate + generated-doc freshness
 #   ./gate fast     test suite without the slow (performance) marker
 #   ./gate test     full test suite
 #   ./gate gnn      pinned GNN conformance (needs network)
-#   ./gate all      lint, docs, test (offline-safe; gnn excluded)
+#   ./gate all      lint, types, docs, test (offline-safe; gnn excluded)
 #   ./gate measure  re-measure the arms into docs/_generated/GATE.md
 #
 # With no argument the fast arm runs: the quick developer loop.
@@ -22,17 +23,18 @@ if [ -z "$PY" ]; then
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi
 fi
 
-ARMS="setup lint docs fast test gnn all measure"
+ARMS="setup lint types docs fast test gnn all measure"
 
 arm_command() {
   case "$1" in
     setup) printf '%s\n' "$PY -m pip install --disable-pip-version-check -e '.[dev,viz,obsidian]'" ;;
     lint)  printf '%s\n' "$PY -m flake8 src tests scripts" ;;
+    types) printf '%s\n' "$PY -m mypy src --ignore-missing-imports" ;;
     docs)  printf '%s\n' "$PY scripts/docs_qa.py && $PY scripts/gate_metrics.py --check" ;;
     fast)  printf '%s\n' "$PY -m pytest -m 'not slow'" ;;
     test)  printf '%s\n' "$PY -m pytest" ;;
     gnn)   printf '%s\n' "$PY scripts/gnn_conformance.py" ;;
-    all)   printf '%s && %s && %s\n' "$(arm_command lint)" "$(arm_command docs)" "$(arm_command test)" ;;
+    all)   printf '%s && %s && %s && %s\n' "$(arm_command lint)" "$(arm_command types)" "$(arm_command docs)" "$(arm_command test)" ;;
     measure) printf '%s\n' "$PY scripts/gate_metrics.py" ;;
     *)     return 1 ;;
   esac
@@ -61,10 +63,10 @@ case "${1:-}" in
     ;;
   "")
     run_arm fast
-    printf 'tip: ./gate all runs lint, docs, and the full suite\n'
+    printf 'tip: ./gate all runs lint, types, docs, and the full suite\n'
     ;;
   all)
-    for arm in lint docs test; do run_arm "$arm"; done
+    for arm in lint types docs test; do run_arm "$arm"; done
     ;;
   measure)
     shift

@@ -6,7 +6,7 @@ pattern discovery, query execution, and system growth.
 """
 
 import logging
-from typing import Dict, Any, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 from matplotlib.figure import Figure
@@ -346,7 +346,8 @@ class AnimationVisualizer:
             )
 
             if save_path:
-                writer = animation.PillowWriter(fps=1.5)
+                # matplotlib accepts a float fps (frame duration is 1000 / fps ms).
+                writer = animation.PillowWriter(fps=1.5)  # type: ignore[arg-type]
                 anim.save(save_path, writer=writer, dpi=self.dpi)
                 logger.info(
                     "Pattern discovery animation saved to %s", save_path
@@ -403,7 +404,7 @@ class AnimationVisualizer:
             # Simulate search expansion from a random starting node
             rng = np.random.default_rng()
             start_node = rng.choice(nodes)
-            visited = set()
+            visited: Set[Any] = set()
             current_frontier = {start_node}
 
             for step in range(query_steps):
@@ -545,7 +546,8 @@ class AnimationVisualizer:
             )
 
             if save_path:
-                writer = animation.PillowWriter(fps=2.5)
+                # matplotlib accepts a float fps (frame duration is 1000 / fps ms).
+                writer = animation.PillowWriter(fps=2.5)  # type: ignore[arg-type]
                 anim.save(save_path, writer=writer, dpi=self.dpi)
                 logger.info(f"Query execution animation saved to {save_path}")
 
@@ -888,7 +890,7 @@ class AnimationVisualizer:
             output_path = Path(output_dir)
             output_path.mkdir(parents=True, exist_ok=True)
 
-            results = {
+            results: Dict[str, Any] = {
                 'created_animations': [],
                 'failed_animations': [],
                 'total_size_mb': 0,
@@ -896,7 +898,7 @@ class AnimationVisualizer:
             }
 
             # Animation configurations
-            animations_config = [
+            animations_config: List[Dict[str, Any]] = [
                 {
                     'name': 'network_growth',
                     'func': self.animate_network_growth,
@@ -924,7 +926,7 @@ class AnimationVisualizer:
             ]
 
             # Create static visualizations (non-animated)
-            static_configs = [
+            static_configs: List[Dict[str, Any]] = [
                 {
                     'name': 'interactive_timeline',
                     'func': self.create_interactive_timeline,

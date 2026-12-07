@@ -29,7 +29,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "_generated" / "GATE.md"
 GATE = ROOT / "gate"
-MEASURED = ("lint", "docs", "fast", "test")
+MEASURED = ("lint", "types", "docs", "fast", "test")
 OPTIONAL = ("gnn",)
 SETUP_DEBT = ("src", "tests", "scripts")
 SUMMARY = re.compile(
@@ -249,7 +249,7 @@ def render(rows: dict[str, dict | None], arms: list[tuple[str, str]]) -> str:
         "## Verification",
         "",
         "```bash",
-        "./gate all      # lint, docs, test",
+        "./gate all      # lint, types, docs, test",
         "./gate          # fast arm only",
         "./gate gnn      # pinned conformance; needs network",
         "./gate measure  # rewrite this page",

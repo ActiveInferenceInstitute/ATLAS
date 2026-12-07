@@ -36,6 +36,8 @@ jobs:
         run: ./gate setup
       - name: Lint
         run: ./gate lint
+      - name: Types
+        run: ./gate types
       - name: Test suite
         run: ./gate test
 

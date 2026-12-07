@@ -7,7 +7,7 @@ charts.
 """
 
 import logging
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.figure import Figure
@@ -588,7 +588,7 @@ class PatternVisualizer:
                 )
 
             # Plot 3: Most common QKit items
-            qkit_item_counts = defaultdict(int)
+            qkit_item_counts: Dict[str, int] = defaultdict(int)
             for qkit in pattern_qkits.values():
                 for item in qkit:
                     qkit_item_counts[item] += 1

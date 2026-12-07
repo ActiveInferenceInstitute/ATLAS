@@ -208,11 +208,12 @@ Landed in `0754b63`.
   [`docs/_generated/GATE.md`](docs/_generated/GATE.md) is historical evidence,
   not a current count. Keep this item open and do not widen `.flake8` before a
   fresh full-default inventory establishes the remaining work.
-- Types. `mypy` is declared in the `dev` extra but nothing configures or runs
-  it, and the package is unannotated. A types arm needs a configuration
-  decision and an annotation pass first; see [`docs/operations/gate.md`](docs/operations/gate.md).
-  Owner: the repository owner (mypy strictness baseline); blocked on that
-  decision, not on tooling — `mypy` is already installed by `./gate setup`.
+- Types. `./gate types` runs `mypy src` at mypy's default (non-strict)
+  settings with missing third-party stubs ignored, and is part of `./gate all`
+  (2026-12-06: the 38 default-mode findings were annotation gaps and
+  `Optional` narrowing, fixed without behaviour change). Raising the baseline
+  (`--check-untyped-defs`, `--strict`) remains the repository owner's decision;
+  see [`docs/operations/gate.md`](docs/operations/gate.md).
 - GNN sentinel semantics upstream. The pinned `validate_gnn_files`
   ([`scripts/gnn_conformance.py`](scripts/gnn_conformance.py)) returns `2` both
   for "some files invalid" and for "no GNN file found". ATLAS now requires

@@ -239,9 +239,9 @@ class ObsidianIntegration:
         """Initialize the Obsidian integration."""
         self.atlas = atlas_engine or ATLASEngine()
         self.parser = ObsidianParser()
-        self.imported_notes = {}
-        self.exported_files = set()
-        self.created_patterns = set()
+        self.imported_notes: Dict[str, str] = {}
+        self.exported_files: Set[Path] = set()
+        self.created_patterns: Set[str] = set()
 
     def import_vault(self, vault_path: Path,
                      create_patterns_from_tags: bool = True,
@@ -315,9 +315,11 @@ class ObsidianIntegration:
                 if note_id in blocked:
                     continue
                 try:
-                    entity_id = self.imported_notes.get(note_id)
-                    is_new = entity_id is None
-                    if is_new:
+                    known_id = self.imported_notes.get(note_id)
+                    is_new = known_id is None
+                    if known_id is not None:
+                        entity_id = known_id
+                    else:
                         entity_id = "obsidian_note_" + self._source_key(
                             vault_key, note_id
                         )
@@ -370,6 +372,8 @@ class ObsidianIntegration:
                                 f"Error linking '{note_id}.md': {e}"
                             )
                             continue
+                        if target_note is None:
+                            continue
                         target_id = self.imported_notes.get(target_note)
                         if target_id is not None and target_id != source_id:
                             targets.add(target_id)
@@ -405,7 +409,9 @@ class ObsidianIntegration:
         self, vault: ObsidianVault, vault_key: str, errors: List[str]
     ) -> tuple[Dict[str, str], Set[str]]:
         """Reuse proven identities; refuse non-unique legacy associations."""
-        claims = {note_id: [] for note_id in vault.note_ids}
+        claims: Dict[str, List[str]] = {
+            note_id: [] for note_id in vault.note_ids
+        }
         paths = {
             str((vault.root_path / f"{note_id}.md").resolve()): note_id
             for note_id in vault.note_ids
@@ -433,15 +439,15 @@ class ObsidianIntegration:
             file_path = attributes.get('file_path')
             if file_path:
                 try:
-                    note_id = paths.get(str(Path(file_path).resolve()))
+                    legacy_note = paths.get(str(Path(file_path).resolve()))
                 except (TypeError, ValueError, OSError) as e:
                     blocked.update(legacy_ids.get(entity_id, []))
                     errors.append(
                         f"Invalid legacy path for {entity_id!r}: {e}"
                     )
                     continue
-                if note_id is not None:
-                    claims[note_id].append(entity_id)
+                if legacy_note is not None:
+                    claims[legacy_note].append(entity_id)
                 continue
             candidates = legacy_ids.get(entity_id, [])
             if len(candidates) == 1:
@@ -659,7 +665,7 @@ class ObsidianIntegration:
                                include_patterns: bool,
                                create_index: bool) -> Dict[tuple, Path]:
         """Reserve case-insensitive paths without replacing unrelated files."""
-        records = []
+        records: List[tuple[str, str, str, Any]] = []
         if include_entities:
             records.extend(
                 ('entity', entity_id, 'Entities',

@@ -13,10 +13,10 @@ so treat small differences between runs as noise.
 
 | Field | Value |
 | --- | --- |
-| Measured at (UTC) | 2026-11-12 20:23 |
-| Recorded against commit | `12d62b8` plus the working tree at measurement |
-| Host | Darwin 27.0.0 (arm64) |
-| Python | 3.14.10 (`./.venv/bin/python`) |
+| Measured at (UTC) | 2026-12-07 14:54 |
+| Recorded against commit | `2fe9aad` plus the working tree at measurement |
+| Host | Linux 7.3.6-11-omarchy (x86_64) |
+| Python | 3.13.18 (`./.venv/bin/python`) |
 | pytest | 9.2.0 |
 | flake8 | 7.5.0 |
 
@@ -25,12 +25,13 @@ so treat small differences between runs as noise.
 | Arm | Wall time (s) | Result | Command (as resolved on the measuring host) |
 | --- | --- | --- | --- |
 | `setup` | not measured | run outside this page | `.venv/bin/python -m pip install --disable-pip-version-check -e '.[dev,viz,obsidian]'` |
-| `lint` | 0.34 | ok | `.venv/bin/python -m flake8 src tests scripts` |
-| `docs` | 0.53 | ok | `.venv/bin/python scripts/docs_qa.py && .venv/bin/python scripts/gate_metrics.py --check` |
-| `fast` | 7.10 | ok | `.venv/bin/python -m pytest -m 'not slow'` |
-| `test` | 2.41 | ok | `.venv/bin/python -m pytest` |
+| `lint` | 1.48 | ok | `.venv/bin/python -m flake8 src tests scripts` |
+| `types` | 0.67 | ok | `.venv/bin/python -m mypy src --ignore-missing-imports` |
+| `docs` | 0.89 | ok | `.venv/bin/python scripts/docs_qa.py && .venv/bin/python scripts/gate_metrics.py --check` |
+| `fast` | 117.05 | ok | `.venv/bin/python -m pytest -m 'not slow'` |
+| `test` | 289.38 | ok | `.venv/bin/python -m pytest` |
 | `gnn` | not measured | run outside this page | `.venv/bin/python scripts/gnn_conformance.py` |
-| `all` | not measured | run outside this page | `.venv/bin/python -m flake8 src tests scripts && .venv/bin/python scripts/docs_qa.py && .venv/bin/python scripts/gate_metrics.py --check && .venv/bin/python -m pytest` |
+| `all` | not measured | run outside this page | `.venv/bin/python -m flake8 src tests scripts && .venv/bin/python -m mypy src --ignore-missing-imports && .venv/bin/python scripts/docs_qa.py && .venv/bin/python scripts/gate_metrics.py --check && .venv/bin/python -m pytest` |
 | `measure` | not measured | run outside this page | `.venv/bin/python scripts/gate_metrics.py` |
 
 `setup` is an install step rather than a check, so its duration depends on
@@ -42,19 +43,19 @@ job, and `./gate measure --include-gnn` records it when a network is available.
 
 | Arm | Reported by pytest |
 | --- | --- |
-| `fast` | 101 passed, 10 warnings |
-| `test` | 112 passed, 10 warnings |
+| `fast` | 353 passed, 2 warnings |
+| `test` | 364 passed, 2 warnings |
 
 ## Not gated
 
 `./gate lint` selects only fatal-error codes (`.flake8`). Under flake8's full
-default selection the tree currently reports: 1211 findings (top codes — E501: 793, E128: 145, F401: 87, E402: 51, W292: 39, E226: 28).
+default selection the tree currently reports: 246 findings (top codes — E501: 88, W503: 57, E402: 48, W292: 39, E226: 7, F401: 5).
 That debt is tracked in [TO-DO.md](../../TO-DO.md) and is not a gate failure.
 
 ## Verification
 
 ```bash
-./gate all      # lint, docs, test
+./gate all      # lint, types, docs, test
 ./gate          # fast arm only
 ./gate gnn      # pinned conformance; needs network
 ./gate measure  # rewrite this page
