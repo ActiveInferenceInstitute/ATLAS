@@ -89,7 +89,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to add iQuery to pattern {self.id} QKit: {e}"
             )
@@ -107,7 +107,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to remove iQuery from pattern {self.id} QKit: {e}"
             )
@@ -131,7 +131,7 @@ class Pattern(Entity):
                 logger.debug(f"Added parent {parent_id} to pattern {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to add parent to pattern {self.id}: {e}")
             return False
 
@@ -147,7 +147,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to remove parent from pattern {self.id}: {e}"
             )
@@ -171,7 +171,7 @@ class Pattern(Entity):
                 logger.debug(f"Added child {child_id} to pattern {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to add child to pattern {self.id}: {e}")
             return False
 
@@ -187,7 +187,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to remove child from pattern {self.id}: {e}")
             return False
 
@@ -212,7 +212,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to register instance for pattern {self.id}: {e}"
             )
@@ -230,7 +230,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to unregister instance for pattern {self.id}: {e}"
             )
@@ -256,7 +256,7 @@ class Pattern(Entity):
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to register derivation for pattern {self.id}: {e}"
             )
@@ -305,7 +305,7 @@ class Pattern(Entity):
             )
             return self.effectiveness_score
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 "Failed to calculate effectiveness score for pattern "
                 f"{self.id}: {e}"

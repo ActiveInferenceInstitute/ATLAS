@@ -59,7 +59,7 @@ class PatternEngine:
             logger.info(f"Added pattern {pattern.id} to engine")
             return True
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to add pattern {pattern.id}: {e}")
             return False
 
@@ -76,7 +76,7 @@ class PatternEngine:
                 return True
             return False
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(f"Failed to remove pattern {pattern_id}: {e}")
             return False
 
@@ -145,7 +145,7 @@ class PatternEngine:
                 'descendants': nx.descendants(self.pattern_graph, pattern_id)
             }
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             logger.error(
                 f"Failed to get hierarchy for pattern {pattern_id}: {e}"
             )
@@ -229,7 +229,7 @@ class PatternEngine:
 
             return similarity
 
-        except Exception as e:
+        except (TypeError, ValueError, ArithmeticError) as e:
             logger.error(
                 f"Failed to calculate similarity between {pattern1_id} and "
                 f"{pattern2_id}: {e}"
@@ -309,7 +309,7 @@ class PatternEngine:
             self.pattern_clusters = clusters
             return clusters
 
-        except Exception as e:
+        except (TypeError, ValueError, ArithmeticError) as e:
             logger.error(f"Failed to detect pattern clusters: {e}")
             return {}
 
@@ -417,7 +417,7 @@ class PatternEngine:
                 'hierarchy_depth': hierarchy_depth
             }
 
-        except Exception as e:
+        except (TypeError, ValueError, ArithmeticError) as e:
             logger.error(f"Failed to analyze pattern usage: {e}")
             return {}
 
@@ -485,7 +485,7 @@ class PatternEngine:
 
             return suggestions
 
-        except Exception as e:
+        except (TypeError, ValueError, ArithmeticError) as e:
             logger.error(f"Failed to optimize pattern hierarchy: {e}")
             return []
 
