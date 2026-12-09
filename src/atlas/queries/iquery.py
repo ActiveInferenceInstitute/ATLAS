@@ -105,7 +105,7 @@ class iQuery:
                 logger.debug(f"Added prompt {prompt_id} to iQuery {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, AttributeError, ValueError) as e:
             logger.error(f"Failed to add prompt to iQuery {self.id}: {e}")
             return False
 
@@ -119,7 +119,7 @@ class iQuery:
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, AttributeError, ValueError) as e:
             logger.error(f"Failed to remove prompt from iQuery {self.id}: {e}")
             return False
 
@@ -141,7 +141,7 @@ class iQuery:
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, AttributeError, ValueError) as e:
             logger.error(
                 f"Failed to add target pattern to iQuery {self.id}: {e}"
             )
@@ -166,7 +166,7 @@ class iQuery:
                 logger.info(f"Started execution of iQuery {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(f"Failed to start iQuery {self.id}: {e}")
             return False
 
@@ -199,7 +199,7 @@ class iQuery:
                 )
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(f"Failed to complete iQuery {self.id}: {e}")
             return False
 
@@ -227,7 +227,7 @@ class iQuery:
 
             logger.error(f"iQuery {self.id} failed: {error_message}")
             return True
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(f"Failed to mark iQuery {self.id} as failed: {e}")
             return False
 
@@ -248,7 +248,7 @@ class iQuery:
                 logger.info(f"Cancelled iQuery {self.id}")
                 return True
             return False
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(f"Failed to cancel iQuery {self.id}: {e}")
             return False
 
@@ -267,7 +267,7 @@ class iQuery:
 
             logger.debug(f"Added result to iQuery {self.id}")
             return True
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(f"Failed to add result to iQuery {self.id}: {e}")
             return False
 
@@ -328,7 +328,7 @@ class iQuery:
             self._refresh_result_state()
             return self.quality_score
 
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(
                 f"Failed to calculate quality score for iQuery {self.id}: {e}"
             )
@@ -345,7 +345,7 @@ class iQuery:
             self._refresh_result_state()
             return self.confidence_score
 
-        except Exception as e:
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
             logger.error(
                 f"Failed to calculate confidence score "
                 f"for iQuery {self.id}: {e}"
