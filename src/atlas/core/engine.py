@@ -207,7 +207,7 @@ class ATLASEngine:
                 logger.info(f"Added entity: {entity_id}")
                 return True
 
-            except Exception as e:
+            except (TypeError, ValueError, KeyError, AttributeError, nx.NetworkXError) as e:
                 logger.error(f"Failed to add entity {entity_id}: {e}")
                 return False
 
@@ -241,7 +241,7 @@ class ATLASEngine:
                 logger.info(f"Added pattern: {pattern_id}")
                 return True
 
-            except Exception as e:
+            except (TypeError, ValueError, KeyError, AttributeError, nx.NetworkXError) as e:
                 logger.error(f"Failed to add pattern {pattern_id}: {e}")
                 return False
 
@@ -268,7 +268,7 @@ class ATLASEngine:
                 logger.info(f"Added query: {query_id}")
                 return True
 
-            except Exception as e:
+            except (TypeError, ValueError, KeyError, AttributeError, nx.NetworkXError) as e:
                 logger.error(f"Failed to add query {query_id}: {e}")
                 return False
 
@@ -310,7 +310,7 @@ class ATLASEngine:
                 )
                 return True
 
-            except Exception as e:
+            except (TypeError, ValueError, KeyError, AttributeError, nx.NetworkXError) as e:
                 logger.error(
                     "Failed to add relationship %s -> %s: %s",
                     source_id, target_id, e,
@@ -384,7 +384,7 @@ class ATLASEngine:
                 )
                 return results
 
-            except Exception as e:
+            except (TypeError, AttributeError, ValueError) as e:
                 logger.error(f"Query execution failed: {e}")
                 return []
 
@@ -452,7 +452,7 @@ class ATLASEngine:
             # Fallback to simple string matching
             data_str = str(data).lower()
             return any(word in data_str for word in query_words)
-        except Exception as e:
+        except (TypeError, AttributeError) as e:
             logger.error(f"Error in query matching: {e}")
             return False
 
@@ -490,7 +490,7 @@ class ATLASEngine:
                 elif node_id in self.queries:
                     return {'type': 'query', 'data': self.queries[node_id]}
                 return None
-            except Exception as e:
+            except TypeError as e:
                 logger.error(f"Failed to get node {node_id}: {e}")
                 return None
 
@@ -517,7 +517,7 @@ class ATLASEngine:
                         if rtype == relationship_type
                     ]
                 return relationships
-            except Exception as e:
+            except (TypeError, ValueError, KeyError, AttributeError, nx.NetworkXError) as e:
                 logger.error(f"Failed to get relationships for {node_id}: {e}")
                 return []
 
@@ -601,7 +601,10 @@ class ATLASEngine:
             if format == 'adjlist':
                 return '\n'.join(nx.generate_adjlist(graph)) + '\n'
             raise ValueError(f"Unsupported format: {format}")
-        except Exception as e:
+        except (
+            TypeError, ValueError, KeyError, AttributeError,
+            nx.NetworkXError, copy.Error,
+        ) as e:
             logger.error(f"Failed to export graph: {e}")
             return ""
 
