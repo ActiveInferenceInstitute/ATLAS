@@ -13,7 +13,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from .common import NETWORK_COLORS
+from .common import DATA_ERRORS, GRAPH_ANALYSIS_ERRORS, NETWORK_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +104,7 @@ class NetworkVisualizer:
                         centrality_measures['eigenvector_centrality'] = (
                             nx.pagerank(graph, max_iter=1000)
                         )
-                except Exception as e:
+                except GRAPH_ANALYSIS_ERRORS as e:
                     logger.warning(
                         f"Eigenvector centrality calculation failed: {e}"
                     )
@@ -133,7 +133,7 @@ class NetworkVisualizer:
                         ),
                         'community_sizes': [len(c) for c in communities]
                     }
-                except Exception:
+                except GRAPH_ANALYSIS_ERRORS:
                     analysis['communities'] = {
                         'error': 'Community detection failed'
                     }
@@ -156,12 +156,12 @@ class NetworkVisualizer:
                                 'diameter': nx.diameter(graph),
                                 'radius': nx.radius(graph)
                             }
-                except Exception:
+                except GRAPH_ANALYSIS_ERRORS:
                     analysis['paths'] = {'error': 'Path analysis failed'}
 
             return analysis
 
-        except Exception as e:
+        except DATA_ERRORS as e:
             logger.error(f"Failed to analyze network structure: {e}")
             return {'error': str(e)}
 
@@ -306,7 +306,7 @@ class NetworkVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize centrality analysis: {e}")
             raise
 
@@ -354,7 +354,7 @@ class NetworkVisualizer:
                 modularity = nx.community.modularity(
                     undirected_graph, communities
                 )
-            except Exception:
+            except GRAPH_ANALYSIS_ERRORS:
                 ax1.text(
                     0.5, 0.5, 'Community detection failed',
                     ha='center', va='center'
@@ -424,7 +424,7 @@ class NetworkVisualizer:
                     )
                     modularities.append(temp_modularity)
                     community_counts.append(len(temp_communities))
-                except Exception:
+                except GRAPH_ANALYSIS_ERRORS:
                     modularities.append(0)
                     community_counts.append(0)
 
@@ -495,7 +495,7 @@ class NetworkVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize community structure: {e}")
             raise
 
@@ -659,7 +659,7 @@ class NetworkVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize network evolution: {e}")
             raise
 
@@ -715,6 +715,6 @@ class NetworkVisualizer:
             logger.info(f"Network analysis exported to {analysis_path}")
             return analysis
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to export network analysis: {e}")
             raise

@@ -11,6 +11,18 @@ preserved exactly as they were defined in each module.
 """
 
 import matplotlib.pyplot as plt
+import networkx as nx
+
+# Narrow exception sets for the visualization modules (ATLAS issue 008).
+# Graph algorithms on unsuitable graphs: networkx errors (including
+# PowerIterationFailedConvergence and NetworkXNotImplemented), bad arguments,
+# and arithmetic on empty or edgeless graphs (e.g. modularity -> ZeroDivision).
+GRAPH_ANALYSIS_ERRORS = (nx.NetworkXException, ValueError, ArithmeticError)
+# Data that does not fit a plot or an analysis: wrong types, missing keys or
+# indices, plus the graph-analysis errors above.
+DATA_ERRORS = (TypeError, KeyError, IndexError) + GRAPH_ANALYSIS_ERRORS
+# Rendering and saving a figure, animation or report: data errors plus I/O.
+RENDER_ERRORS = DATA_ERRORS + (OSError,)
 
 # GraphVisualizer: node colors by ATLAS item type.
 GRAPH_COLOR_SCHEMES = {

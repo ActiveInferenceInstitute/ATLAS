@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from collections import defaultdict
 
-from .common import EFFECTIVENESS_COLORMAP, HIERARCHY_COLORS
+from .common import EFFECTIVENESS_COLORMAP, HIERARCHY_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +91,7 @@ class PatternVisualizer:
                     pos = nx.nx_agraph.graphviz_layout(
                         pattern_graph, prog='dot'
                     )
-                except Exception:
+                except (ImportError, OSError, ValueError, nx.NetworkXException):
                     pos = nx.spring_layout(
                         pattern_graph, k=2, iterations=50, seed=42
                     )
@@ -182,7 +182,7 @@ class PatternVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize pattern hierarchy: {e}")
             raise
 
@@ -297,7 +297,7 @@ class PatternVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize pattern effectiveness: {e}")
             raise
 
@@ -412,7 +412,7 @@ class PatternVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize inheritance tree: {e}")
             raise
 
@@ -507,7 +507,7 @@ class PatternVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize pattern similarity matrix: {e}")
             raise
 
@@ -638,6 +638,6 @@ class PatternVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize QKit analysis: {e}")
             raise

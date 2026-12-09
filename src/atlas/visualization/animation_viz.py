@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 
-from .common import ANIMATION_NODE_COLORS
+from .common import ANIMATION_NODE_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -186,7 +186,7 @@ class AnimationVisualizer:
 
             return anim
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create network growth animation: {e}")
             raise
 
@@ -355,7 +355,7 @@ class AnimationVisualizer:
 
             return anim
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create pattern discovery animation: {e}")
             raise
 
@@ -553,7 +553,7 @@ class AnimationVisualizer:
 
             return anim
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create query execution animation: {e}")
             raise
 
@@ -688,7 +688,7 @@ class AnimationVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create interactive timeline: {e}")
             raise
 
@@ -865,7 +865,7 @@ class AnimationVisualizer:
 
             return anim
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create system metrics animation: {e}")
             raise
 
@@ -966,6 +966,9 @@ class AnimationVisualizer:
                             config['name'], file_size
                         )
 
+                # Boundary: per-item isolation: one failing animation is recorded in
+                # results["failed_animations"] and the suite continues
+                # (tests/test_visualization_runtime_contracts.py).
                 except Exception as e:
                     logger.error(
                         "Failed to create %s animation: %s", config['name'], e
@@ -1005,6 +1008,8 @@ class AnimationVisualizer:
 
                     plt.close(fig)  # Clean up
 
+                # Boundary: per-item isolation: one failing static figure is recorded in
+                # results["failed_animations"] and the suite continues.
                 except Exception as e:
                     logger.error(
                         "Failed to create %s visualization: %s",
@@ -1030,7 +1035,7 @@ class AnimationVisualizer:
 
             return results
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(
                 "Failed to create comprehensive animation suite: %s", e
             )
