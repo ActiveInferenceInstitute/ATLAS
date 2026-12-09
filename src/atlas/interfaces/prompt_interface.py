@@ -139,6 +139,9 @@ class PromptInterface(ABC):
                 'data': result
             }
 
+        # Boundary: validate_input/transform/validate_output are subclass
+        # hooks, so any failure they raise becomes a failure result with
+        # accounting (tests/test_prompt_accounting_regressions.py).
         except Exception as e:
             self.error_count += 1
             logger.error(f"PromptInterface {self.id} execution failed: {e}")
@@ -287,7 +290,10 @@ class HTTPPromptInterface(PromptInterface):
             response.raise_for_status()
             return response.json()
 
-        except Exception as e:
+        except (ImportError, ValueError, OSError) as e:
+            # requests missing, unsupported method or undecodable JSON
+            # (ValueError), and every requests.RequestException (an OSError):
+            # log, then re-raise to execute()'s boundary.
             logger.error(f"HTTP request failed in interface {self.id}: {e}")
             raise
 
