@@ -1,0 +1,85 @@
+"""Obsidian integration: expected I/O and parse errors still degrade per file
+or per record, while unexpected errors propagate instead of being recorded."""
+
+import os
+
+import pytest
+
+from atlas.core.engine import ATLASEngine
+from atlas.integrations.obsidian import ObsidianIntegration, ObsidianParser
+
+
+def _write(root, files):
+    for name, text in files.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8')
+
+
+class _ExplodingParser(ObsidianParser):
+    def parse_note(self, file_path):
+        raise RuntimeError("parser bug")
+
+
+class _ExplodingEngine(ATLASEngine):
+    def add_entity(self, *args, **kwargs):
+        raise RuntimeError("engine bug")
+
+
+class _ExplodingExport(ObsidianIntegration):
+    def _export_entity_as_note(self, *args, **kwargs):
+        raise RuntimeError("export bug")
+
+
+def test_undecodable_note_and_template_are_recorded(tmp_path):
+    _write(tmp_path, {'Good.md': 'Readable.'})
+    (tmp_path / 'Bad.md').write_bytes(b'\xff')
+    (tmp_path / 'Templates').mkdir()
+    (tmp_path / 'Templates' / 'Broken.md').write_bytes(b'\xff')
+    vault = ObsidianParser().parse_vault(tmp_path)
+    assert set(vault.notes) == {'Good'}
+    assert set(vault.errors) == {'Bad.md', 'Templates/Broken.md'}
+
+
+def test_unexpected_parse_error_propagates(tmp_path):
+    _write(tmp_path, {'Good.md': 'Readable.'})
+    with pytest.raises(RuntimeError, match="parser bug"):
+        _ExplodingParser().parse_vault(tmp_path)
+
+
+def test_unexpected_engine_error_propagates_from_import(tmp_path):
+    _write(tmp_path, {'Note.md': 'Content.'})
+    integration = ObsidianIntegration(_ExplodingEngine())
+    with pytest.raises(RuntimeError, match="engine bug"):
+        integration.import_vault(tmp_path, create_patterns_from_tags=False)
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root ignores directory permissions")
+def test_export_write_failure_is_recorded(tmp_path):
+    _write(tmp_path / 'vault', {'Note.md': 'Content.'})
+    integration = ObsidianIntegration()
+    integration.import_vault(tmp_path / 'vault')
+    entities = tmp_path / 'out' / 'V' / 'Entities'
+    entities.mkdir(parents=True)
+    entities.chmod(0o500)  # writing the note fails with PermissionError
+    try:
+        stats = integration.export_to_vault(tmp_path / 'out', 'V')
+    finally:
+        entities.chmod(0o700)
+    assert stats['entities_exported'] == 0
+    assert any('Permission denied' in error for error in stats['errors'])
+
+
+def test_unexpected_export_error_propagates(tmp_path):
+    _write(tmp_path / 'vault', {'Note.md': 'Content.'})
+    importer = ObsidianIntegration()
+    importer.import_vault(tmp_path / 'vault')
+    with pytest.raises(RuntimeError, match="export bug"):
+        _ExplodingExport(importer.atlas).export_to_vault(tmp_path / 'out', 'V')
+
+
+def test_unserialisable_json_export_is_a_failure_result(tmp_path):
+    integration = ObsidianIntegration()
+    integration.atlas.entities['odd'] = {'value': object()}
+    result = integration.export_data_as_json(tmp_path / 'atlas.json')
+    assert result['success'] is False

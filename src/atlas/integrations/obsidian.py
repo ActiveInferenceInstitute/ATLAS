@@ -141,7 +141,7 @@ class ObsidianParser:
 
         try:
             content = file_path.read_text(encoding='utf-8')
-        except Exception as e:
+        except (OSError, UnicodeError) as e:
             logger.error(f"Failed to read file {file_path}: {e}")
             raise
 
@@ -156,7 +156,7 @@ class ObsidianParser:
             stat = file_path.stat()
             created = datetime.fromtimestamp(stat.st_ctime)
             modified = datetime.fromtimestamp(stat.st_mtime)
-        except Exception as e:
+        except (OSError, OverflowError, ValueError) as e:
             logger.warning(f"Failed to get file stats for {file_path}: {e}")
             created = datetime.now()
             modified = datetime.now()
@@ -198,7 +198,9 @@ class ObsidianParser:
                 note.note_id = note_id
                 vault.notes[note_id] = note
                 logger.debug("Parsed note: %s", note_id)
-            except Exception as e:
+            # Unreadable, undecodable (UnicodeDecodeError is a ValueError) or
+            # rejected notes are recorded per file; anything else propagates.
+            except (OSError, ValueError) as e:
                 vault.errors[relative_path.as_posix()] = str(e)
                 logger.warning("Could not parse %s: %s", md_file, e)
 
@@ -217,7 +219,7 @@ class ObsidianParser:
                     vault.templates[template_file.stem] = (
                         template_file.read_text(encoding='utf-8')
                     )
-                except Exception as e:
+                except (OSError, UnicodeError) as e:
                     relative_path = template_file.relative_to(vault_path)
                     vault.errors[relative_path.as_posix()] = str(e)
                     logger.warning(
@@ -304,7 +306,8 @@ class ObsidianIntegration:
                         raise ValueError("ATLAS rejected the pattern")
                     self.created_patterns.add(pattern_id)
                     import_stats['patterns_created'] += 1
-                except Exception as e:
+                # Invalid pattern data or an ATLAS rejection (ValueError) is recorded.
+                except (TypeError, ValueError, KeyError) as e:
                     import_stats['errors'].append(
                         f"Error creating pattern for tag '{tag}': {e}"
                     )
@@ -346,7 +349,9 @@ class ObsidianIntegration:
                     )
                     import_stats[count_key] += 1
                     import_stats['notes_processed'] += 1
-                except Exception as e:
+                # Identity clashes, manual-attribute conflicts and ATLAS rejections
+                # raise ValueError and are recorded per note.
+                except (TypeError, ValueError, KeyError) as e:
                     import_stats['errors'].append(
                         f"Error importing '{note_id}.md': {e}"
                     )
@@ -387,7 +392,7 @@ class ObsidianIntegration:
                     ):
                         raise ValueError("ATLAS rejected source relationships")
                     import_stats['relationships_created'] += len(relationships)
-                except Exception as e:
+                except (TypeError, ValueError, KeyError) as e:
                     import_stats['errors'].append(
                         f"Error linking '{note_id}.md': {e}"
                     )
@@ -629,7 +634,9 @@ class ObsidianIntegration:
                     written.add(('entity', entity_id))
                     export_stats['entities_exported'] += 1
                     export_stats['files_created'] += 1
-                except Exception as e:
+                # Write failures (OSError), unrepresentable frontmatter (YAMLError)
+                # and bad record data are recorded per record.
+                except (OSError, yaml.YAMLError, TypeError, ValueError, KeyError) as e:
                     export_stats['errors'].append(
                         f"Error exporting entity '{entity_id}': {e}"
                     )
@@ -644,7 +651,7 @@ class ObsidianIntegration:
                     written.add(('pattern', pattern_id))
                     export_stats['patterns_exported'] += 1
                     export_stats['files_created'] += 1
-                except Exception as e:
+                except (OSError, yaml.YAMLError, TypeError, ValueError, KeyError) as e:
                     export_stats['errors'].append(
                         f"Error exporting pattern '{pattern_id}': {e}"
                     )
@@ -655,7 +662,7 @@ class ObsidianIntegration:
                     vault_path, export_stats, paths, written
                 )
                 export_stats['files_created'] += 1
-            except Exception as e:
+            except (OSError, yaml.YAMLError, TypeError, ValueError, KeyError) as e:
                 export_stats['errors'].append(f"Error creating index: {e}")
 
         logger.info("Export completed: %s", export_stats)
@@ -804,7 +811,7 @@ class ObsidianIntegration:
 
             self.exported_files.add(file_path)
             logger.debug("Exported entity %s to %s", entity_id, file_path)
-        except Exception as e:
+        except (OSError, ValueError, yaml.YAMLError) as e:
             logger.error("Failed to write entity file %s: %s", file_path, e)
             raise
 
@@ -867,7 +874,7 @@ class ObsidianIntegration:
 
             self.exported_files.add(file_path)
             logger.debug("Exported pattern %s to %s", pattern_id, file_path)
-        except Exception as e:
+        except (OSError, ValueError, yaml.YAMLError) as e:
             logger.error("Failed to write pattern file %s: %s", file_path, e)
             raise
 
@@ -925,7 +932,7 @@ class ObsidianIntegration:
                 f.write(content)
             self.exported_files.add(index_path)
             logger.debug(f"Created vault index at {index_path}")
-        except Exception as e:
+        except (OSError, ValueError, yaml.YAMLError) as e:
             logger.error(f"Failed to write index file: {e}")
             raise
 
@@ -1005,6 +1012,8 @@ class ObsidianIntegration:
                 json.dump(export_data, f, cls=ATLASJSONEncoder, indent=2)
             logger.info(f"Exported ATLAS data to {output_path}")
             return {'success': True, 'file_path': str(output_path)}
-        except Exception as e:
+        # Unwritable path, unserialisable (TypeError) or circular (ValueError)
+        # data becomes a failure result.
+        except (OSError, TypeError, ValueError) as e:
             logger.error(f"Failed to export JSON data: {e}")
             return {'success': False, 'error': str(e)}
