@@ -223,9 +223,11 @@ Landed in `0754b63`.
 - Types. `./gate types` runs `mypy src` at mypy's default (non-strict)
   settings with missing third-party stubs ignored, and is part of `./gate all`
   (2026-12-06: the 38 default-mode findings were annotation gaps and
-  `Optional` narrowing, fixed without behaviour change). Raising the baseline
-  (`--check-untyped-defs`, `--strict`) remains the repository owner's decision;
-  see [`docs/operations/gate.md`](docs/operations/gate.md).
+  `Optional` narrowing, fixed without behaviour change). 2026-12-08:
+  `check_untyped_defs = true` in `[tool.mypy]` (pyproject.toml) — it reported no
+  findings, so unannotated bodies are now checked. `--strict`
+  (`disallow_untyped_defs`, annotating every public function) remains the
+  repository owner's decision; see [`docs/operations/gate.md`](docs/operations/gate.md).
 - GNN sentinel semantics upstream. The pinned `validate_gnn_files`
   ([`scripts/gnn_conformance.py`](scripts/gnn_conformance.py)) returns `2` both
   for "some files invalid" and for "no GNN file found". ATLAS now requires
