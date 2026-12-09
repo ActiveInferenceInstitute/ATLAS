@@ -226,7 +226,9 @@ def calculate_metrics(values: List[Union[int, float]]) -> Dict[str, float]:
             'count': n
         }
 
-    except Exception:
+    except (TypeError, ArithmeticError):
+        # Non-numeric values (TypeError) or float overflow in the variance
+        # (OverflowError) degrade to zeroed metrics, as before.
         return {
             'mean': 0.0, 'median': 0.0, 'std': 0.0,
             'min': 0.0, 'max': 0.0, 'count': 0
