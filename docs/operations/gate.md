@@ -47,12 +47,13 @@ ordinary pytest collection targets. Standalone callers initialize a fresh
 instance and invoke setup before each method; collection alone is not behavioral
 acceptance. Their five standalone entry points are retained.
 
-## No types arm
+## Types arm
 
-`pyproject.toml` declares `mypy` in the `dev` extra, but nothing in the
-repository runs it, configures it, or annotates the package for it. Gating type
-checking would report on a surface the code has not been prepared for, so there
-is no types arm; adding one is a separate, evidence-backed change.
+`./gate types` runs `mypy src --ignore-missing-imports` with the settings in
+`[tool.mypy]` of `pyproject.toml`: mypy's defaults plus `check_untyped_defs`,
+so the bodies of unannotated functions are checked as well. `--strict`
+(requiring annotations on every function) is not enabled; raising the baseline
+further is a separate, evidence-backed change.
 
 ## Lint scope
 

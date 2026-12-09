@@ -79,6 +79,10 @@ where = ["src"]
 [tool.setuptools.package-data]
 atlas = ["*.md", "*.txt", "*.json"]
 
+[tool.mypy]
+# Bodies of unannotated functions are type-checked too (./gate types).
+check_untyped_defs = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-q", "-p", "no:cacheprovider"]
