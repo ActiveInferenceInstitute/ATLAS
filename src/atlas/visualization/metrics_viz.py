@@ -13,7 +13,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 
-from .common import METRIC_COLORS
+from .common import METRIC_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -186,7 +186,7 @@ class MetricsVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create system overview: {e}")
             raise
 
@@ -307,7 +307,7 @@ class MetricsVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize performance metrics: {e}")
             raise
 
@@ -448,7 +448,7 @@ class MetricsVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize quality metrics: {e}")
             raise
 
@@ -550,7 +550,7 @@ class MetricsVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create metrics comparison: {e}")
             raise
 
@@ -632,6 +632,6 @@ class MetricsVisualizer:
             logger.info(f"Metrics report exported to {report_path}")
             return report
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to export metrics report: {e}")
             raise

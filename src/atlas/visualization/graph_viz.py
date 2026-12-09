@@ -14,7 +14,7 @@ from matplotlib.figure import Figure
 import networkx as nx
 import plotly.graph_objects as go
 
-from .common import GRAPH_COLOR_SCHEMES
+from .common import DATA_ERRORS, GRAPH_COLOR_SCHEMES, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -151,7 +151,7 @@ class GraphVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize network topology: {e}")
             raise
 
@@ -260,7 +260,7 @@ class GraphVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize entity relationships: {e}")
             raise
 
@@ -415,7 +415,7 @@ class GraphVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to create interactive network: {e}")
             raise
 
@@ -493,7 +493,7 @@ class GraphVisualizer:
 
             return fig
 
-        except Exception as e:
+        except RENDER_ERRORS as e:
             logger.error(f"Failed to visualize component distribution: {e}")
             raise
 
@@ -522,7 +522,7 @@ class GraphVisualizer:
                 path = Path(f"{base_path}.{format_name}")
                 path.write_text(content, encoding='utf-8')
                 exported_files[format_name] = str(path)
-            except Exception as e:
+            except (OSError, ValueError) as e:
                 logger.error("Failed to export %s: %s", format_name, e)
         return exported_files
 
@@ -583,6 +583,6 @@ class GraphVisualizer:
 
             return stats
 
-        except Exception as e:
+        except DATA_ERRORS as e:
             logger.error(f"Failed to generate graph statistics: {e}")
             return {'error': str(e)}
