@@ -124,8 +124,6 @@ integration:
   dashboard: false
 docs:
 - docs/README.md
-- ../docs/documentation-index.md
-- ../docs/workflows/publishing.md
 - README.md
 - AGENTS.md
 - docs/INTEGRATION.md
