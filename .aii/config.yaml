@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-15'
+  updated: '2026-12-12'
 repo:
   name: ATLAS
   slug: atlas
@@ -23,8 +23,8 @@ ecosystem:
     note: Public reference fork; the initial implementation was ported from it.
   - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
     note: Ecosystem notation for active inference generative models; the docs link
-      its integration guides at the pinned v5.1.0 revision. ATLAS carries no GNN model
-      and no GNN dependency.
+      its integration guides at the revision recorded in .github/gnn-pin.json.
+      ATLAS carries no GNN model and no GNN runtime dependency.
   - repo: ActiveInferenceInstitute/Active_Inference_Ontology
     note: Controlled vocabulary of active inference concepts; the docs link it. No
       ATLAS identifier mapping exists.
