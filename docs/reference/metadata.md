@@ -49,4 +49,4 @@ CI gate on reference sidecars.[3]
 
 ## Sources
 
-[3] https://github.com/ActiveInferenceInstitute/InstituteOS/blob/main/docs/reference/modules/platform/aii_sidecar.md — InstituteOS — aii_sidecar schema documentation
+[3] [ATLAS sidecar guide](../../.aii/README.md) — repository metadata and validation guidance

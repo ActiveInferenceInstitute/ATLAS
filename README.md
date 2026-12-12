@@ -192,7 +192,7 @@ Machine-readable citation metadata is available in
 - Repository: <https://github.com/ActiveInferenceInstitute/ATLAS>
 - Active Inference Institute: <https://www.activeinference.org>
 - Open Source Map: <https://activeinference.institute/knowledge/>
-- InstituteOS (federating metadata): <https://github.com/ActiveInferenceInstitute/InstituteOS>
+- [InstituteOS metadata sidecar](.aii/README.md)
 - GNN — notation and pipeline for specifying, validating, and executing
   active inference generative models:
   <https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation>
