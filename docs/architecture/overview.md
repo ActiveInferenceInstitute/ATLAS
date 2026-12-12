@@ -48,8 +48,8 @@ documentation passes and the code port on 2026-08-02 (see
   discovery layer over knowledge items: it carries no generative-model
   specification and no ontology mapping. See
   [applied-active-inference.md](applied-active-inference.md).
-- **Reference implementation and port.** A public fork of this repository
-  ([docxology/ATLAS](https://github.com/docxology/ATLAS)) contained an
+- **Reference implementation and port.** A fork of this repository
+  (`docxology/ATLAS`) contained an
   "ATLAS Knowledge Management System" implementation, described there as "a
   comprehensive knowledge management framework with modular composability,
   dynamic pattern recognition, and question-oriented information
@@ -79,7 +79,7 @@ statement for ATLAS.
 [1] https://activeinference.institute/knowledge — Open Source Map — Active Inference Institute
 [2] https://activeinference.institute/directory — Directory — Active Inference Institute
 [3] https://github.com/ActiveInferenceInstitute/InstituteOS/blob/main/docs/reference/modules/platform/aii_sidecar.md — InstituteOS — aii_sidecar schema documentation
-[4] https://github.com/docxology/ATLAS — docxology/ATLAS — public fork (reference implementation)
+[4] [Implementation port review](../../REVIEW_LOG_2026-08-02.md#research-and-verification-all-evidence-based) — recorded review of the docxology/ATLAS reference implementation
 [5] https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation — Generalized_Notation_Notation (GNN)
 [6] https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology — Active_Inference_Ontology
 [7] https://github.com/ActiveInferenceInstitute/AEOS — Active Entity Ontology for Science (AEOS)
