@@ -28,8 +28,8 @@ Grounding verified during review:
 - Institute Open Source Map (https://activeinference.institute/knowledge/)
   classifies ATLAS as a *project materials repository* in the *open-source
   projects* family; both org website URLs return HTTP 200.
-- InstituteOS repo (https://github.com/ActiveInferenceInstitute/InstituteOS),
-  referenced by the sidecar, exists publicly.
+- The InstituteOS repository referenced by the sidecar was public when this
+  review ran.
 - Initial commit date 2024-08-21 (df461c8) — used as CITATION.cff
   `date-released`.
 

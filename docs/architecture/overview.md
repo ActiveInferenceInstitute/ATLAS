@@ -78,7 +78,7 @@ statement for ATLAS.
 
 [1] https://activeinference.institute/knowledge — Open Source Map — Active Inference Institute
 [2] https://activeinference.institute/directory — Directory — Active Inference Institute
-[3] https://github.com/ActiveInferenceInstitute/InstituteOS/blob/main/docs/reference/modules/platform/aii_sidecar.md — InstituteOS — aii_sidecar schema documentation
+[3] [ATLAS sidecar configuration](../../.aii/config.yaml) — machine-readable repository metadata
 [4] [Implementation port review](../../REVIEW_LOG_2026-08-02.md#research-and-verification-all-evidence-based) — recorded review of the docxology/ATLAS reference implementation
 [5] https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation — Generalized_Notation_Notation (GNN)
 [6] https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology — Active_Inference_Ontology
