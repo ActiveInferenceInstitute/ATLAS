@@ -30,6 +30,11 @@ items are listed at the end.
   lead pin at [`e8c3487d`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/e8c3487d22e5f02d1e269dc7ec3fdcca84b1297b/.github/gnn-pin.json)
   (SHA-256 `b9089b65…`), and recorded the new digest in the drift test.
 
+## Documentation links
+
+- [x] Point implementation provenance to the tracked port review and retain
+  the reference-fork attribution. [Institute docs issue](https://github.com/ActiveInferenceInstitute/.github/issues/33)
+
 ## Failure reporting (2026-12-07)
 
 - [x] `entities/` and `patterns/` mutators no longer wrap their bodies in

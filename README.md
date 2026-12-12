@@ -164,13 +164,12 @@ Every arm runs from one entry point and CI calls the same arms; see
 
 ## Provenance
 
-The initial implementation was ported from the public reference fork
-([docxology/ATLAS](https://github.com/docxology/ATLAS)) on 2026-08-02 and is
-distributed under this repository's CC-BY-4.0 license. The fork's own
-documentation was not ported: its claims (version/status headers, an
-aspirational Web UI and REST API, and assessment artifacts) were unverified
-relative to its code. See [docs/architecture/overview.md](docs/architecture/overview.md) and
-[REVIEW_LOG_2026-08-02.md](REVIEW_LOG_2026-08-02.md).
+The initial implementation was ported from the `docxology/ATLAS` reference fork
+on 2026-08-02 and is distributed under this repository's CC-BY-4.0 license.
+The port included code, tests, and examples. The fork's documentation made
+unverified claims about its version, Web UI, REST API, and assessment
+artifacts. See the [architecture overview](docs/architecture/overview.md) and
+the [port review](REVIEW_LOG_2026-08-02.md#research-and-verification-all-evidence-based).
 
 ## License
 
