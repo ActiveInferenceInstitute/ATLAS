@@ -1,4 +1,7 @@
 paper:
+  cover:
+    image: "cover.png"
+    alt: "Two illustrative patterns share two of three question-kit items, one of two attribute keys and one of one ancestors. The weighted similarity is 41/60."
   title: "Inspectable inquiry and graph-backed knowledge organization with ATLAS"
   subtitle: "A software methods report"
 
