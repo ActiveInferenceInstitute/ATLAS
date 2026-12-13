@@ -45,3 +45,12 @@ CI runs the same arm; see [`gate.md`](operations/gate.md).
 ## Manuscript
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## Why can quality and confidence disagree?
+
+Use the [inquiry workflow](manuscript/02_methods.md) to select a completed
+query. Hold its results, responding entities and derived patterns fixed.
+Compare the [two summaries](manuscript/03_results.md) as completion time
+crosses the speed threshold. The quality heuristic includes a timing bonus.
+The confidence score has no such term. Neither score has been calibrated
+as a probability.
