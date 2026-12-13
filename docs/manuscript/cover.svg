@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Pattern similarity in ATLAS</title>
+<desc id="desc">Two illustrative patterns share two of three question-kit items, one of two attribute keys and one of one ancestors. The weighted similarity is 41/60.</desc>
+<rect x="0" y="0" width="1200" height="900" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="8" y1="12" x2="1192" y2="12" stroke="#191919" stroke-width="4"/>
+<text x="10" y="55" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#aa1127">PATTERN COMPARISON   /   WORKED EXAMPLE</text>
+<text x="8" y="125" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="51" letter-spacing="0" fill="#191919">How similar are two patterns?</text>
+<line x1="8" y1="162" x2="1192" y2="162" stroke="#b6b6b6" stroke-width="2"/>
+<text x="10" y="213" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#191919">Each mark is one distinct item in the union.</text>
+<circle cx="762" cy="203" r="11" fill="#aa1127" stroke="none" stroke-width="0"/>
+<text x="784" y="213" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26" letter-spacing="0" fill="#191919">shared</text>
+<circle cx="933" cy="203" r="11" fill="#ffffff" stroke="#191919" stroke-width="3"/>
+<text x="956" y="213" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26" letter-spacing="0" fill="#191919">one pattern</text>
+<text x="10" y="292" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="1" fill="#454545">FEATURE</text>
+<text x="340" y="292" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="1" fill="#454545">MEMBERSHIP</text>
+<text x="603" y="292" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="1" fill="#454545">OVERLAP</text>
+<text x="790" y="292" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="1" fill="#454545">WEIGHT</text>
+<text x="981" y="292" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="1" fill="#454545">CONTRIBUTION</text>
+<line x1="10" y1="318" x2="1190" y2="318" stroke="#b6b6b6" stroke-width="2"/>
+<text x="10" y="387" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#191919">Question kit</text>
+<circle cx="370" cy="374" r="20" fill="#aa1127" stroke="#aa1127" stroke-width="3"/>
+<circle cx="435" cy="374" r="20" fill="#aa1127" stroke="#aa1127" stroke-width="3"/>
+<circle cx="500" cy="374" r="20" fill="#ffffff" stroke="#191919" stroke-width="3"/>
+<text x="650" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">2 / 3</text>
+<text x="746" y="387" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">×</text>
+<text x="835" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">0.5</text>
+<text x="935" y="387" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">=</text>
+<text x="1070" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="0" fill="#191919">0.3333</text>
+<line x1="10" y1="432" x2="1190" y2="432" stroke="#b6b6b6" stroke-width="2"/>
+<text x="10" y="501" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#191919">Attribute keys</text>
+<circle cx="370" cy="488" r="20" fill="#aa1127" stroke="#aa1127" stroke-width="3"/>
+<circle cx="435" cy="488" r="20" fill="#ffffff" stroke="#191919" stroke-width="3"/>
+<text x="650" y="501" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">1 / 2</text>
+<text x="746" y="501" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">×</text>
+<text x="835" y="501" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">0.3</text>
+<text x="935" y="501" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">=</text>
+<text x="1070" y="501" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="0" fill="#191919">0.1500</text>
+<line x1="10" y1="546" x2="1190" y2="546" stroke="#b6b6b6" stroke-width="2"/>
+<text x="10" y="615" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#191919">Ancestors</text>
+<circle cx="370" cy="602" r="20" fill="#aa1127" stroke="#aa1127" stroke-width="3"/>
+<text x="650" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">1 / 1</text>
+<text x="746" y="615" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">×</text>
+<text x="835" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="35" letter-spacing="0" fill="#191919">0.2</text>
+<text x="935" y="615" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="31" letter-spacing="0" fill="#454545">=</text>
+<text x="1070" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="0" fill="#191919">0.2000</text>
+<rect x="8" y="660" width="1184" height="138" fill="#191919" stroke="none" stroke-width="0"/>
+<text x="38" y="710" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="1" fill="#ffffff">WEIGHTED JACCARD SIMILARITY</text>
+<text x="38" y="762" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="32" letter-spacing="0" fill="#ffffff">Sum the three contributions.</text>
+<text x="1150" y="762" text-anchor="end" font-family="Georgia, serif" font-weight="400" font-size="85" letter-spacing="0" fill="#ffffff">0.6833</text>
+<text x="10" y="864" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#191919">This score compares structure. Query quality is measured separately.</text>
+</svg>
