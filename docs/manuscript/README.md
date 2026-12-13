@@ -31,3 +31,9 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working
 Review `output/pdf/<project>_combined.pdf`, the combined HTML under
 `output/web/`, and the verdict and provenance under `output/reports/`.
 The renderer's output is derived from these sources.
+
+## Cover artwork
+
+The cover works through the [pattern engine](../../src/atlas/patterns/pattern_engine.py) with two illustrative patterns. Each row counts shared items and distinct items in the union. The three weighted terms sum to 41/60. The displayed value rounds the final sum to four decimals.
+
+The [editable vector](cover.svg) and [print image](cover.png) form the cover. The template reads the print image via `paper.cover` in `config.yaml`. To update it after editing the vector, run `rsvg-convert --width 2400 --output cover.png cover.svg` from this directory. Check the image and author line on the first physical page after rendering.
