@@ -207,3 +207,7 @@ Machine-readable citation metadata is available in
 ATLAS carries no generative-model specification and no ontology mapping; the
 surfaces above own those contracts. See
 [docs/architecture/applied-active-inference.md](docs/architecture/applied-active-inference.md).
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
