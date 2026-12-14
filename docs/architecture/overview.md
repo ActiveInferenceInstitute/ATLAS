@@ -67,12 +67,12 @@ documentation passes and the code port on 2026-08-02 (see
 
 ## License
 
-This repository is licensed CC-BY-4.0; see `LICENSE`. Note that the
-Institute's default license for public materials is CC BY-NC-SA 4.0, and the
-Institute's public Directory states that "specific products and
-collaborations may use different terms; check the individual repository or
-resource for details."[2] The repository's `LICENSE` file is the authoritative
-statement for ATLAS.
+This repository is licensed CC-BY-4.0; see `LICENSE`. The Institute's
+interim default licenses for new public repositories are MIT for code and
+CC-BY-4.0 for documentation, and the Institute's public Directory states that
+"specific products and collaborations may use different terms; check the
+individual repository or resource for details."[2] The repository's `LICENSE`
+file is the authoritative statement for ATLAS.
 
 ## Sources
 
