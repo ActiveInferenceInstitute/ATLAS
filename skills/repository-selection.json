@@ -1,5 +1,5 @@
 {
-  "host_baseline": "8cd3ced67dd8fb007c35b456948ecebf3312c4b2",
+  "host_baseline": "0afb28222b4935870f1a003b76dcd69c92b46bec",
   "host_repository": "ActiveInferenceInstitute/ATLAS",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/ATLAS/blob/5b8d968c7909ee363ad66eb92a0c4e83fb277d79/docs/guides/quickstart.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
