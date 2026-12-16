@@ -6,7 +6,7 @@ approaches with question-oriented procedures to manage and interpret
 meaning and context across diverse knowledge domains.
 """
 
-__version__ = "1.0.0"
+__version__ = "2026.12.16"
 __author__ = "Active Inference Institute"
 __license__ = "CC-BY-4.0"
 

@@ -1,6 +1,6 @@
 # ATLAS API reference
 
-Public API of the `atlas` package (version 1.0.0, license CC-BY-4.0), as
+Public API of the `atlas` package (version 2026.12.16, license CC-BY-4.0), as
 implemented in `src/atlas/`. This reference describes the source contracts;
 see [architecture.md](../architecture/architecture.md) for the module map.
 

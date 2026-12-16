@@ -1,0 +1,38 @@
+"""Check installed distribution identity without changing schema or API versions."""
+
+import json
+import os
+import tomllib
+from datetime import date
+from importlib.metadata import version
+from pathlib import Path
+
+import pytest
+
+import atlas
+
+
+def test_calendar_distribution_identity() -> None:
+    root = Path(__file__).resolve().parents[1]
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    release = version(project["name"])
+    assert release == project["version"] == atlas.__version__
+    components = release.split(".")
+    assert len(components) in (3, 4)
+    assert all(p.isdecimal() and str(int(p)) == p and int(p) > 0 for p in components)
+    day = date(*map(int, components[:3]))
+    tag = f"v{day:%Y.%m.%d}"
+    if len(components) == 4:
+        tag += f".{components[3]}"
+    if os.getenv("GITHUB_REF_TYPE") == "tag":
+        assert os.environ["GITHUB_REF_NAME"] == tag
+
+
+def test_export_carries_runtime_version(tmp_path: Path) -> None:
+    pytest.importorskip("yaml")
+    from atlas.integrations.obsidian import ObsidianIntegration
+
+    target = tmp_path / "export.json"
+    assert ObsidianIntegration().export_data_as_json(target)["success"]
+    metadata = json.loads(target.read_text(encoding="utf-8"))["metadata"]
+    assert metadata["atlas_version"] == atlas.__version__
