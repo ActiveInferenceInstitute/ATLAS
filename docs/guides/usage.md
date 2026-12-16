@@ -2,6 +2,15 @@
 
 How to install and use the ATLAS knowledge management system.
 
+## Software versions
+
+The distribution uses the UTC release date. A Git tag such as
+`v2027.01.04.1` identifies the second release on that date. Its Python version
+is `2027.1.4.1`. The first release on a date omits the final component.
+Read `atlas.__version__` to identify the runtime. New Obsidian JSON exports
+record that value in `metadata.atlas_version`. Earlier exports retain their
+original values. The metadata sidecar and GNN parser have separate versions.
+
 ## Installation
 
 ATLAS requires Python 3.12+ and uses a `src/` layout with packaging metadata

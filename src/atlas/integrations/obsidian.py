@@ -19,6 +19,7 @@ from typing import Dict, Optional, Set, List, Any
 
 import yaml
 
+from .. import __version__
 from ..core.engine import ATLASEngine
 from ..entities.entity import Entity, EntityMetadata
 from ..patterns.pattern import Pattern
@@ -996,7 +997,7 @@ class ObsidianIntegration:
         export_data = {
             'metadata': {
                 'export_timestamp': datetime.now().isoformat(),
-                'atlas_version': '1.0.0',
+                'atlas_version': __version__,
                 'total_entities': len(self.atlas.entities),
                 'total_patterns': len(self.atlas.patterns),
                 'total_queries': len(self.atlas.queries)

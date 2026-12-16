@@ -17,7 +17,7 @@ Usage:
     results = run_all_tests()
 """
 
-__version__ = "1.0.0"
+from atlas import __version__ as __version__
 __author__ = "Active Inference Institute"
 
 import sys
