@@ -14,6 +14,12 @@ Scope definitions:
 Completed items are marked ✓ with the implementing commit. Open / deferred
 items are listed at the end.
 
+## Package and export identity (2026-12-16)
+
+- [x] Use the UTC date for the Python distribution and runtime version.
+- [x] Derive the Obsidian export metadata from the running package. Preserve
+  earlier exports, the sidecar schema and the GNN parser pin.
+
 ## GNN shared reader and pin
 
 - [x] Advance the Publishing-group GNN pin to `v5.1.0` and use the release's

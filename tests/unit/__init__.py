@@ -5,4 +5,4 @@ This package contains unit tests for individual ATLAS components.
 Unit tests focus on testing individual functions and classes in isolation.
 """
 
-__version__ = "1.0.0"
+from atlas import __version__ as __version__
