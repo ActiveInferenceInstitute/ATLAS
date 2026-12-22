@@ -3,10 +3,13 @@
 import json
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("matplotlib", reason="needs the viz extra")
+
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
-import pytest
 
 from atlas.core.engine import ATLASEngine
 from atlas.visualization.graph_viz import GraphVisualizer
