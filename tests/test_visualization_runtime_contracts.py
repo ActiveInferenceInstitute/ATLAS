@@ -4,13 +4,16 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("matplotlib", reason="needs the viz extra")
+
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from matplotlib.figure import Figure
 from matplotlib.patches import Wedge
 import numpy as np
 from PIL import Image
-import pytest
 
 from atlas.core.engine import ATLASEngine
 from atlas.entities.entity import Entity
