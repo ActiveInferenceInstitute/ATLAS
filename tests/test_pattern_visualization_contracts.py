@@ -2,10 +2,13 @@
 
 from copy import deepcopy
 
+import pytest
+
+pytest.importorskip("matplotlib", reason="needs the viz extra")
+
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
-import pytest
 from matplotlib.figure import Figure
 
 from atlas.core.engine import ATLASEngine
