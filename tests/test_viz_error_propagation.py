@@ -7,13 +7,16 @@ being swallowed into an error result or logged as a plotting failure.
 
 import logging
 
+import pytest
+
+pytest.importorskip("matplotlib", reason="needs the viz extra")
+
 import matplotlib
 
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 import networkx as nx  # noqa: E402
-import pytest  # noqa: E402
 
 from atlas.visualization.graph_viz import GraphVisualizer  # noqa: E402
 from atlas.visualization.metrics_viz import MetricsVisualizer  # noqa: E402

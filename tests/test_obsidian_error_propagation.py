@@ -3,7 +3,10 @@ or per record, while unexpected errors propagate instead of being recorded."""
 
 import os
 
+
 import pytest
+
+pytest.importorskip("yaml", reason="needs the obsidian extra")
 
 from atlas.core.engine import ATLASEngine
 from atlas.integrations.obsidian import ObsidianIntegration, ObsidianParser
