@@ -12,6 +12,7 @@ import logging
 import posixpath
 import re
 import unicodedata
+import urllib.parse
 from dataclasses import dataclass, field
 from datetime import datetime, date
 from pathlib import Path
@@ -409,7 +410,8 @@ class ObsidianIntegration:
 
     @staticmethod
     def _tag_pattern_id(tag: str) -> str:
-        return f"obsidian_tag_{tag.replace('/', '_').replace('-', '_')}"
+        # Percent-encode separators so distinct tags keep distinct ids.
+        return f"obsidian_tag_{urllib.parse.quote(tag, safe='')}"
 
     def _map_existing_notes(
         self, vault: ObsidianVault, vault_key: str, errors: List[str]
