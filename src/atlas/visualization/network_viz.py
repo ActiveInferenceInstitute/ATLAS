@@ -13,6 +13,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+from ..core.engine import ATLASEngine
 from .common import DATA_ERRORS, GRAPH_ANALYSIS_ERRORS, NETWORK_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -26,7 +27,7 @@ class NetworkVisualizer:
     centrality measures, and dynamic network visualization.
     """
 
-    def __init__(self, atlas_engine=None):
+    def __init__(self, atlas_engine: Optional[ATLASEngine] = None) -> None:
         """
         Initialize the NetworkVisualizer.
 

@@ -80,6 +80,9 @@ atlas = ["*.md", "*.txt", "*.json"]
 [tool.mypy]
 # Bodies of unannotated functions are type-checked too (./gate types).
 check_untyped_defs = true
+# A new function without annotations fails the gate instead of passing silently.
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

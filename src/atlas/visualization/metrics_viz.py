@@ -13,6 +13,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 
+from ..core.engine import ATLASEngine
 from .common import METRIC_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -26,7 +27,7 @@ class MetricsVisualizer:
     usage statistics, and quality analysis.
     """
 
-    def __init__(self, atlas_engine=None):
+    def __init__(self, atlas_engine: Optional[ATLASEngine] = None) -> None:
         """
         Initialize the MetricsVisualizer.
 
@@ -573,7 +574,7 @@ class MetricsVisualizer:
             raise ValueError("ATLAS engine not provided")
 
         try:
-            report = {
+            report: Dict[str, Any] = {
                 'timestamp': datetime.now().isoformat(),
                 'system_metrics': self.atlas_engine.get_metrics(),
                 'charts_generated': [],
