@@ -115,7 +115,7 @@ tasks:
     description: Run GNN conformance against .github/gnn-pin.json (needs network).
   all:
     cmd: ./gate all
-    description: Run the offline lint, docs, and full test arms.
+    description: Run the offline lint, types, docs, and full test arms.
   measure:
     cmd: ./gate measure
     description: Refresh the generated gate measurements.
