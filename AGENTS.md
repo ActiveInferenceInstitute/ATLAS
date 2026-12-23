@@ -52,9 +52,9 @@ Install the one environment, then run the gate and fix anything it reports:
 ```
 
 `all` is the lint arm, the types arm, the docs arm, and the full test suite; see
-[`docs/operations/gate.md`](docs/operations/gate.md). Every arm runs from `./gate` and CI
-(`.github/workflows/gate.yml`) calls the same arms — never add a second copy of
-a command to a workflow or a doc. The docs arm checks trailing whitespace,
+[`docs/operations/gate.md`](docs/operations/gate.md). Every arm runs from `./gate` and the
+`gate` workflow (`.github/workflows/gate.yml`) is written to call the same arms — never add
+a second copy of a command to a workflow or a doc. The docs arm checks trailing whitespace,
 relative links and same-file/cross-file heading anchors in markdown, and YAML parseability of
 `.aii/config.yaml` and `CITATION.cff`, then checks that
 `docs/_generated/GATE.md` still matches the gate's arm list. The test suite must
