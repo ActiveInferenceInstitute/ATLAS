@@ -40,7 +40,7 @@ That arm runs [`../scripts/docs_qa.py`](../scripts/docs_qa.py) — trailing
 whitespace, relative links and in-file anchors in markdown, and YAML
 parseability of `.aii/config.yaml` and `CITATION.cff` — and then checks that
 [`_generated/GATE.md`](_generated/GATE.md) still matches the gate's arm list.
-CI runs the same arm; see [`gate.md`](operations/gate.md).
+The `gate` workflow is written to run the same arm; see [`gate.md`](operations/gate.md).
 
 ## Manuscript
 
