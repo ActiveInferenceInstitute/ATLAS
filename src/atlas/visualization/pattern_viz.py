@@ -16,6 +16,8 @@ import numpy as np
 import pandas as pd
 from collections import defaultdict
 
+from ..core.engine import ATLASEngine
+from ..patterns.pattern_engine import PatternEngine
 from .common import EFFECTIVENESS_COLORMAP, HIERARCHY_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -29,7 +31,11 @@ class PatternVisualizer:
     analysis, and pattern relationship exploration.
     """
 
-    def __init__(self, atlas_engine=None, pattern_engine=None):
+    def __init__(
+        self,
+        atlas_engine: Optional[ATLASEngine] = None,
+        pattern_engine: Optional[PatternEngine] = None,
+    ) -> None:
         """
         Initialize the PatternVisualizer.
 

@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 
+from ..core.engine import ATLASEngine
+from ..patterns.pattern_engine import PatternEngine
 from .common import ANIMATION_NODE_COLORS, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -28,7 +30,11 @@ class AnimationVisualizer:
     visualization, and temporal analysis animations.
     """
 
-    def __init__(self, atlas_engine=None, pattern_engine=None):
+    def __init__(
+        self,
+        atlas_engine: Optional[ATLASEngine] = None,
+        pattern_engine: Optional[PatternEngine] = None,
+    ) -> None:
         """
         Initialize the AnimationVisualizer.
 
@@ -103,7 +109,7 @@ class AnimationVisualizer:
             # Calculate layout for full graph (consistent positioning)
             pos = nx.spring_layout(full_graph, k=1, iterations=50, seed=42)
 
-            def animate_frame(frame_num):
+            def animate_frame(frame_num: int) -> None:
                 ax.clear()
 
                 current_nodes, current_edges = frames_data[frame_num]
@@ -242,7 +248,7 @@ class AnimationVisualizer:
                 ]
                 discovery_timeline.append(step_patterns)
 
-            def animate_discovery(frame_num):
+            def animate_discovery(frame_num: int) -> None:
                 ax1.clear()
                 ax2.clear()
 
@@ -440,7 +446,7 @@ class AnimationVisualizer:
                 if not new_frontier:  # No more nodes to explore
                     break
 
-            def animate_query(frame_num):
+            def animate_query(frame_num: int) -> None:
                 ax.clear()
 
                 if frame_num >= len(query_simulation):
@@ -763,7 +769,7 @@ class AnimationVisualizer:
                 efficiency = relationships / max(1, patterns)
                 efficiency_evolution.append(efficiency)
 
-            def animate_metrics(frame_num):
+            def animate_metrics(frame_num: int) -> None:
                 for ax in [ax1, ax2, ax3, ax4]:
                     ax.clear()
 

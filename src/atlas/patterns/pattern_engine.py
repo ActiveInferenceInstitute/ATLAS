@@ -23,7 +23,7 @@ class PatternEngine:
     pattern discovery, and optimization capabilities for ATLAS patterns.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the PatternEngine."""
         self.patterns: Dict[str, Pattern] = {}
         self.pattern_graph = nx.DiGraph()

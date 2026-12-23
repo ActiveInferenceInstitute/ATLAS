@@ -53,7 +53,7 @@ class ObsidianNote:
     modified_date: Optional[datetime] = None
     note_id: str = ""
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Process note content after initialization."""
         if not self.created_date:
             self.created_date = datetime.now()
@@ -77,7 +77,7 @@ class ObsidianVault:
 class ObsidianParser:
     """Parser for Obsidian markdown files and vault structures."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the Obsidian parser."""
         # Regex patterns for Obsidian syntax
         self.wiki_link_pattern = re.compile(
