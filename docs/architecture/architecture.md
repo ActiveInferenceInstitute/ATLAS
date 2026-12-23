@@ -15,9 +15,10 @@ engine:
   relationships plus registries for entities, patterns, queries, attributes,
   and interfaces. Public methods: `add_entity`, `add_pattern`, `add_query`,
   `add_relationship`, `query`, `get_node`, `get_relationships`,
-  `get_metrics`, `export_graph`, `clear`. Behavior is configured through
-  `ATLASConfig` (pattern inference, dynamic typing, expansion depth,
-  quality metrics, log level).
+  `get_metrics`, `export_graph`, `clear`. The engine carries an `ATLASConfig`
+  record (pattern inference, dynamic typing, expansion depth, quality metrics,
+  log level); those values are recorded configuration and the engine does not
+  currently branch on them.
 - **Entities** (`entities/`) — `Entity` represents a knowledge item with
   typed `Attribute`s. Entities track anomalies, exceptions, and requests
   for information (RFIs), and support serialization (`to_dict`/`from_dict`).

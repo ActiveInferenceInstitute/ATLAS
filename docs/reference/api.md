@@ -14,7 +14,8 @@ from atlas import ATLASEngine, Entity, Pattern, iQuery, PromptInterface
 
 ### `ATLASConfig`
 Dataclass configuration: `auto_pattern_inference`, `enable_dynamic_typing`,
-`max_expansion_depth`, `enable_quality_metrics`, `log_level`.
+`max_expansion_depth`, `enable_quality_metrics`, `log_level`. The values are
+recorded on the engine; the engine does not currently branch on them.
 
 ### `ATLASEngine`
 | Method | Description |

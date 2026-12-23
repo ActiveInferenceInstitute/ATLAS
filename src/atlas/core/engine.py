@@ -192,7 +192,8 @@ class ATLASEngine:
         """
         with self._state_lock:
             try:
-                if entity_id in self.entities:
+                created = entity_id not in self.entities
+                if not created:
                     logger.warning(
                         "Entity %s already exists, updating...", entity_id,
                     )
@@ -201,8 +202,9 @@ class ATLASEngine:
                 self.entities[entity_id] = entity_data
                 self.reconcile_graph()
 
-                # Update metrics
-                self.metrics['entities_created'] += 1
+                # Count registrations, not repeated updates of the same id.
+                if created:
+                    self.metrics['entities_created'] += 1
 
                 logger.info(f"Added entity: {entity_id}")
                 return True
@@ -226,7 +228,8 @@ class ATLASEngine:
         """
         with self._state_lock:
             try:
-                if pattern_id in self.patterns:
+                created = pattern_id not in self.patterns
+                if not created:
                     logger.warning(
                         "Pattern %s already exists, updating...", pattern_id,
                     )
@@ -235,8 +238,9 @@ class ATLASEngine:
                 self.patterns[pattern_id] = pattern_data
                 self.reconcile_graph()
 
-                # Update metrics
-                self.metrics['patterns_created'] += 1
+                # Count registrations, not repeated updates of the same id.
+                if created:
+                    self.metrics['patterns_created'] += 1
 
                 logger.info(f"Added pattern: {pattern_id}")
                 return True

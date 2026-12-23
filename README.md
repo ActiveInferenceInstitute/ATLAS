@@ -157,7 +157,7 @@ Before opening a pull request, run the gate. Its documentation arm requires
 ./gate all
 ```
 
-`all` is lint, documentation QA, and the full test suite. The `gnn` arm
+`all` is lint, types, documentation QA, and the full test suite. The `gnn` arm
 (`./gate gnn`) additionally needs network access and runs in its own CI job.
 Every arm runs from one entry point and CI calls the same arms; see
 [`docs/operations/gate.md`](docs/operations/gate.md) and the badge above.
