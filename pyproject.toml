@@ -43,13 +43,12 @@ viz = [
 ]
 obsidian = ["PyYAML>=6,<7"]
 http = ["requests>=2.34,<3"]
-test = ["pytest>=9,<10", "pytest-cov>=7,<8", "psutil>=7,<8"]
+test = ["pytest>=9,<10", "psutil>=7,<8"]
 dev = [
   "black>=26,<27",
   "flake8>=7,<8",
   "mypy>=2,<3",
   "pytest>=9,<10",
-  "pytest-cov>=7,<8",
   "psutil>=7,<8",
 ]
 all = [
@@ -64,7 +63,6 @@ all = [
   "flake8>=7,<8",
   "mypy>=2,<3",
   "pytest>=9,<10",
-  "pytest-cov>=7,<8",
   "psutil>=7,<8",
 ]
 

@@ -64,8 +64,8 @@ engine:
 - Analysis, visualization and export reconcile direct mutable edits. Graph-only
   access does not itself reconcile, and effective edges are never mirrored into
   authored declaration lists.
-- Interfaces transform data in and out of the system; the engine's prompt
-  interface is pluggable via the interface registry.
+- Interfaces transform data in and out of the system; `PromptInterface` and
+  its implementations are constructed and called directly.
 
 ## Data model
 
