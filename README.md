@@ -159,8 +159,14 @@ Before opening a pull request, run the gate. Its documentation arm requires
 
 `all` is lint, types, documentation QA, and the full test suite. The `gnn` arm
 (`./gate gnn`) additionally needs network access and runs in its own CI job.
-Every arm runs from one entry point and CI calls the same arms; see
-[`docs/operations/gate.md`](docs/operations/gate.md) and the badge above.
+Every arm runs from one entry point and the `gate` workflow is written to call
+the same arms; see [`docs/operations/gate.md`](docs/operations/gate.md) and the
+badge above.
+
+**Hosted CI is currently unavailable.** GitHub Actions is unavailable for the
+organization, so `gate.yml` does not run and the badge above is not current
+evidence. Until hosted runs return, the merge evidence is a local `./gate all`
+on the exact commit being merged.
 
 ## Provenance
 
