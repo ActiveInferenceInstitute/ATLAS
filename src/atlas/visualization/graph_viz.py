@@ -14,6 +14,7 @@ from matplotlib.figure import Figure
 import networkx as nx
 import plotly.graph_objects as go
 
+from ..core.engine import ATLASEngine
 from .common import DATA_ERRORS, GRAPH_COLOR_SCHEMES, RENDER_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ class GraphVisualizer:
     of the ATLAS knowledge graph and system relationships.
     """
 
-    def __init__(self, atlas_engine=None):
+    def __init__(self, atlas_engine: Optional[ATLASEngine] = None) -> None:
         """
         Initialize the GraphVisualizer.
 
