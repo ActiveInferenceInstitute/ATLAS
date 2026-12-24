@@ -8,11 +8,11 @@ interface for interacting with the ATLAS knowledge management system.
 import copy
 import json
 import logging
-from collections import defaultdict
-from dataclasses import dataclass
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from threading import RLock
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, Iterator, List, Optional
 
 import networkx as nx
 
@@ -21,6 +21,21 @@ logging.basicConfig(
     level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s',
 )
 logger = logging.getLogger(__name__)
+
+_Edge = tuple[str, str]
+_Relationship = tuple[str, str, str]
+
+
+@dataclass(frozen=True)
+class RelationshipReplacementSummary:
+    """Owner occurrence changes and effective pattern hierarchy edge changes."""
+
+    removed: tuple[_Relationship, ...]
+    retained: tuple[_Relationship, ...]
+    introduced: tuple[_Relationship, ...]
+    hierarchy_removed: tuple[_Edge, ...]
+    hierarchy_introduced: tuple[_Edge, ...]
+    query_results_changed: bool = field(default=False, init=False)
 
 
 @dataclass
@@ -79,14 +94,40 @@ class ATLASEngine:
         self.graph.nodes[node_id].clear()
         self.graph.nodes[node_id].update(attrs)
 
+    def _iter_declared_edges(
+        self, unread: Optional[set[tuple[str, str]]] = None,
+    ) -> Iterator[_Edge]:
+        for pattern_id, data in self.patterns.items():
+            for direction in ('parents', 'children'):
+                endpoints = data.get(direction, ())
+                if unread is not None and isinstance(endpoints, Iterator):
+                    unread.add((pattern_id, direction))
+                    continue
+                for endpoint in endpoints:
+                    if direction == 'parents':
+                        yield endpoint, pattern_id
+                    else:
+                        yield pattern_id, endpoint
+
+    def _iter_relationship_occurrences(
+        self, declared: Iterable[_Edge], excluding_owner: Optional[str] = None,
+    ) -> Iterator[tuple[_Edge, str, str, Optional[str]]]:
+        for edge in declared:
+            yield edge, 'parent_of', 'declaration', None
+        for owner, records in self._owned_relationships.items():
+            if owner != excluding_owner:
+                for source, target, kind in records:
+                    yield (source, target), kind, 'owned', owner
+        for source, records in self.relationships.items():
+            for target, kind in records:
+                yield (source, target), kind, 'explicit', None
+
     def reconcile_graph(self) -> nx.DiGraph:
         """Refresh effective relationships from current mutable records.
 
-        ``relationships`` on an edge is an ordered list of occurrence dicts.
-        One declaration occurrence represents the union of authored hierarchy
-        declarations; every explicit call, including repeats, follows it.
-        The legacy ``relationship_type`` is the last explicit type, or
-        ``parent_of`` on a declaration-only edge.
+        ``relationships`` is an ordered list of occurrence dicts: declarations
+        (deduplicated by pair), then owned occurrences, then explicit calls.
+        The legacy ``relationship_type`` is the last occurrence's type.
         """
         with self._state_lock:
             for node_type, registry in (
@@ -97,40 +138,26 @@ class ATLASEngine:
                     if node_id not in self.graph:
                         self._replace_node(node_id, node_type, data)
 
-            declared: Dict[tuple[str, str], None] = {}
             for pattern_id, data in self.patterns.items():
                 for key in ('parents', 'children'):
                     if key in data:
                         self.graph.nodes[pattern_id][key] = data[key]
                     else:
                         self.graph.nodes[pattern_id].pop(key, None)
-                for parent in data.get('parents', []):
-                    if parent in self.graph:
-                        declared[parent, pattern_id] = None
-                for child in data.get('children', []):
-                    if child in self.graph:
-                        declared[pattern_id, child] = None
 
-            occurrences = {}
-            for edge in declared:
-                occurrences[edge] = [
-                    {'relationship_type': 'parent_of', 'origin': 'declaration'}
-                ]
-            for owner, relationships in self._owned_relationships.items():
-                for source, target, relationship_type in relationships:
-                    if source in self.graph and target in self.graph:
-                        occurrences.setdefault((source, target), []).append({
-                            'relationship_type': relationship_type,
-                            'origin': 'owned',
-                            'owner': owner,
-                        })
-            for source, relationships in self.relationships.items():
-                for target, relationship_type in relationships:
-                    if source in self.graph and target in self.graph:
-                        occurrences.setdefault((source, target), []).append({
-                            'relationship_type': relationship_type,
-                            'origin': 'explicit',
-                        })
+            declared = dict.fromkeys(
+                edge for edge in self._iter_declared_edges()
+                if edge[0] in self.graph and edge[1] in self.graph
+            )
+            occurrences: Dict[_Edge, List[Dict[str, Any]]] = {}
+            for edge, kind, origin, owner in self._iter_relationship_occurrences(
+                declared,
+            ):
+                if edge[0] in self.graph and edge[1] in self.graph:
+                    record = {'relationship_type': kind, 'origin': origin}
+                    if owner is not None:
+                        record['owner'] = owner
+                    occurrences.setdefault(edge, []).append(record)
 
             for edge in self._managed_edges - occurrences.keys():
                 if self.graph.has_edge(*edge):
@@ -144,6 +171,118 @@ class ATLASEngine:
             self._declared_edges = declared
             return self.graph
 
+    def _owned_relationship_endpoints_exist(
+        self, relationships: Iterable[tuple],
+    ) -> bool:
+        return all(
+            source in self.graph and target in self.graph
+            for source, target, _ in relationships
+        )
+
+    def preview_owned_relationship_replacement(
+        self, owner: str, relationships: Iterable[_Relationship],
+    ) -> Optional[RelationshipReplacementSummary]:
+        """Describe a replacement without mutating the engine.
+
+        Return None if any proposed endpoint is missing. Compare reconciled
+        hierarchy topology, holding other owners and authored records fixed.
+        Raise TypeError if determining a hierarchy change would require
+        consuming a one-shot declaration. Keyword queries search records, not edges.
+        """
+        with self._state_lock:
+            records = list(relationships)
+            if not self._owned_relationship_endpoints_exist(records):
+                return None
+
+            previous = self._owned_relationships.get(owner, [])
+            remaining = Counter(records)
+            removed = []
+            for record in previous:
+                if remaining[record]:
+                    remaining[record] -= 1
+                else:
+                    removed.append(record)
+
+            unmatched = Counter(previous)
+            retained, introduced = [], []
+            for record in records:
+                if unmatched[record]:
+                    unmatched[record] -= 1
+                    retained.append(record)
+                else:
+                    introduced.append(record)
+
+            hierarchy_removed, hierarchy_introduced = (
+                self._replacement_hierarchy_changes(owner, previous, records)
+            )
+            return RelationshipReplacementSummary(
+                tuple(removed), tuple(retained), tuple(introduced),
+                hierarchy_removed, hierarchy_introduced,
+            )
+
+    def _replacement_hierarchy_changes(
+        self, owner: str, previous: Iterable[tuple], proposed: Iterable[tuple],
+    ) -> tuple[tuple[_Edge, ...], tuple[_Edge, ...]]:
+        def contributions(records: Iterable[tuple]) -> Dict[_Edge, bool]:
+            result: Dict[_Edge, bool] = {}
+            for source, target, kind in records:
+                if source in self.patterns and target in self.patterns:
+                    edge = (source, target)
+                    result[edge] = kind == 'parent_of' or result.get(edge, False)
+            return result
+
+        before = contributions(previous)
+        after = contributions(proposed)
+        # An absent pair can reveal an unmanaged edge; a pair with only a
+        # non-parent occurrence is present but not part of the hierarchy.
+        changed = {
+            edge for edge in before.keys() | after.keys()
+            if before.get(edge) != after.get(edge)
+        }
+        if not changed:
+            return (), ()
+
+        other: Dict[_Edge, bool] = {}
+        for edge, kind, _, _ in self._iter_relationship_occurrences(
+            (), excluding_owner=owner,
+        ):
+            if edge in changed:
+                other[edge] = kind == 'parent_of' or other.get(edge, False)
+
+        changes: Dict[_Edge, bool] = {}
+        for edge in changed:
+            if other.get(edge, False):
+                continue
+            unmanaged = (
+                edge not in other and edge not in self._managed_edges
+                and self._has_parent_occurrence(self.graph.get_edge_data(*edge, {}))
+            )
+            was_parent = before.get(edge, unmanaged)
+            is_parent = after.get(edge, unmanaged)
+            if was_parent != is_parent:
+                changes[edge] = is_parent
+        if not changes:
+            return (), ()
+
+        # A declaration present in both graphs cancels a candidate change.
+        # Never advance a live iterator just to find out whether it does.
+        unread: set[tuple[str, str]] = set()
+        for edge in self._iter_declared_edges(unread):
+            changes.pop(edge, None)
+            if not changes:
+                return (), ()
+
+        removed, introduced = [], []
+        for source, target in sorted(changes):
+            if (source, 'children') in unread or (target, 'parents') in unread:
+                raise TypeError(
+                    'Cannot preview hierarchy changes with one-shot declarations; '
+                    'use a list or tuple for parents and children'
+                )
+            edge = (source, target)
+            (introduced if changes[edge] else removed).append(edge)
+        return tuple(removed), tuple(introduced)
+
     def replace_owned_relationships(self, owner: str,
                                     relationships: List[tuple]) -> bool:
         """Replace one source's triples without withdrawing manual calls.
@@ -153,10 +292,7 @@ class ATLASEngine:
         """
         with self._state_lock:
             records = list(relationships)
-            if any(
-                source not in self.graph or target not in self.graph
-                for source, target, _ in records
-            ):
+            if not self._owned_relationship_endpoints_exist(records):
                 return False
             if records:
                 self._owned_relationships[owner] = records
@@ -164,6 +300,15 @@ class ATLASEngine:
                 self._owned_relationships.pop(owner, None)
             self.reconcile_graph()
             return True
+
+    @staticmethod
+    def _has_parent_occurrence(data: Dict[str, Any]) -> bool:
+        if 'relationships' not in data:
+            return data.get('relationship_type') == 'parent_of'
+        return any(
+            record.get('relationship_type') == 'parent_of'
+            for record in data['relationships']
+        )
 
     def get_pattern_hierarchy_graph(self) -> nx.DiGraph:
         """Return a detached effective hierarchy of registered patterns."""
@@ -174,8 +319,7 @@ class ATLASEngine:
             for source, target, data in self.graph.edges(data=True):
                 if source not in self.patterns or target not in self.patterns:
                     continue
-                records = data.get('relationships', [data])
-                if any(r.get('relationship_type') == 'parent_of' for r in records):
+                if self._has_parent_occurrence(data):
                     hierarchy.add_edge(source, target)
             return hierarchy
 

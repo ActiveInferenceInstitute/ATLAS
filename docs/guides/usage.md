@@ -106,6 +106,40 @@ query.complete_execution()
 print(query.calculate_quality_score())
 ```
 
+## Previewing relationship replacement
+
+If a source refreshes its relationships, preview what will change before
+applying the update:
+
+```python
+from atlas import ATLASEngine
+
+engine = ATLASEngine()
+engine.add_pattern("parent", {})
+engine.add_pattern("old", {})
+engine.add_pattern("new", {})
+engine.replace_owned_relationships("source", [("parent", "old", "parent_of")])
+
+proposed = [("parent", "new", "parent_of")]
+summary = engine.preview_owned_relationship_replacement("source", proposed)
+if summary is not None:
+    print(summary.removed, summary.retained, summary.introduced)
+    print(summary.hierarchy_removed, summary.hierarchy_introduced)
+    engine.replace_owned_relationships("source", proposed)
+```
+
+The preview does not update the graph and returns `None` if an endpoint is
+missing. Applying a replacement with a missing endpoint returns `False` and
+leaves the previous relationships in place. Other owners and manual calls
+keep their occurrences, so removing a source occurrence does not necessarily
+remove the corresponding hierarchy edge. An identical second update retains
+all proposed occurrences without adding or removing any. Ranked keyword
+query results are unchanged by relationship-only updates.
+
+Use lists or tuples for `parents` and `children`: if a one-shot iterator
+could affect the hierarchy difference, the preview raises `TypeError`
+rather than consume it.
+
 ## Serialization and graph export
 
 Entities, patterns, and queries support `to_dict()`/`from_dict()`.

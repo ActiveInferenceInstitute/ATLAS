@@ -41,6 +41,12 @@ items are listed at the end.
 - [x] Point implementation provenance to the tracked port review and retain
   the reference-fork attribution. [Institute docs issue](https://github.com/ActiveInferenceInstitute/.github/issues/33)
 
+## Relationship replacement
+
+- [x] Preview owner-scoped relationship occurrence and effective pattern
+      hierarchy changes without updating the graph or consuming pending
+      hierarchy declarations.
+
 ## Failure reporting (2026-12-07)
 
 - [x] `entities/` and `patterns/` mutators no longer wrap their bodies in

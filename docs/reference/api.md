@@ -32,6 +32,7 @@ Dataclass configuration: `auto_pattern_inference`, `enable_dynamic_typing`,
 | `reconcile_graph()` | Refresh effective edges from current mutable registries; return the live graph. |
 | `get_pattern_hierarchy_graph()` | Return detached topology over registered pattern endpoints and effective `parent_of` edges. |
 | `replace_owned_relationships(owner, triples)` | Atomically replace one owner's `(source, target, type)` occurrences after endpoint admission. |
+| `preview_owned_relationship_replacement(owner, triples)` | Return a read-only `RelationshipReplacementSummary`, or `None` if any proposed endpoint is missing. Does not apply the replacement. |
 
 Re-registering an ID replaces its node attributes without removing incident
 explicit relationships. The public graph remains a `networkx.DiGraph`, including
@@ -47,6 +48,19 @@ represents the union of current hierarchy declarations.
 Replacing owned relationships preserves manual occurrences, including identical
 types. An empty list withdraws that owner's occurrences; a missing endpoint
 returns `False` without replacing the previous owned set.
+
+The preview never consumes one-shot `parents` or `children` declarations. If
+such a declaration could affect the hierarchy difference, preview raises
+`TypeError`; use a list or tuple to make the declaration reusable.
+
+The preview treats repeated triples as separate occurrences. `removed` follows
+the current owner's order; `retained` and `introduced` follow the proposed
+order. These occurrence lists do not indicate precedence or net graph edge
+counts. `hierarchy_removed` and `hierarchy_introduced` contain sorted
+`(parent, child)` pairs comparing reconciled topology before and after the
+replacement. An edge supported by another occurrence can remain in the
+hierarchy after this owner withdraws it. `query_results_changed` is `False`:
+keyword queries search the unchanged registered records, not graph edges.
 
 ## Failure reporting in `entities` and `patterns`
 

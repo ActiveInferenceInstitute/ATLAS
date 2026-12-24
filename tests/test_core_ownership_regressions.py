@@ -127,6 +127,143 @@ def test_owned_relationship_refresh_does_not_remove_identical_manual_calls():
     assert not atlas.graph.has_edge('a', 'c')
 
 
+def test_preview_owned_replacement_matches_reconciled_relationships_and_hierarchy():
+    atlas = ATLASEngine()
+    for name in ('parent', 'old', 'new', 'declared', 'peer', 'manual', 'kept'):
+        assert atlas.add_pattern(name, {'qkit': ['needle']})
+    assert atlas.add_entity('document', {'title': 'needle'})
+
+    old = ('parent', 'old', 'parent_of')
+    declared = ('parent', 'declared', 'parent_of')
+    peer = ('parent', 'peer', 'parent_of')
+    manual = ('parent', 'manual', 'parent_of')
+    kept = ('parent', 'kept', 'references')
+    assert atlas.replace_owned_relationships(
+        'owner', [old, declared, peer, manual, kept, kept],
+    )
+    assert atlas.replace_owned_relationships('peer', [peer])
+    assert atlas.add_relationship(*manual)
+    assert atlas.add_relationship('parent', 'new', 'annotates')
+    # An unreconciled authored declaration must inform the preview without
+    # being published to the live graph by the preview.
+    atlas.patterns['declared']['parents'] = ['parent']
+
+    proposed = [
+        kept, ('parent', 'old', 'references'), ('parent', 'new', 'parent_of'),
+        ('parent', 'document', 'parent_of'),
+    ]
+    query_before = copy.deepcopy(atlas.query('needle'))
+    graph_before = copy.deepcopy(atlas.graph)
+    metrics_before = atlas.metrics.copy()
+    summary = atlas.preview_owned_relationship_replacement('owner', proposed)
+    assert summary is not None
+    assert summary.removed == (old, declared, peer, manual, kept)
+    assert summary.retained == (kept,)
+    assert summary.introduced == tuple(proposed[1:])
+    assert summary.hierarchy_removed == (('parent', 'old'),)
+    assert summary.hierarchy_introduced == (('parent', 'new'),)
+    assert not summary.query_results_changed
+    assert nx.utils.graphs_equal(atlas.graph, graph_before)
+    assert atlas.metrics == metrics_before
+
+    hierarchy_before = set(atlas.get_pattern_hierarchy_graph().edges)
+    assert atlas.replace_owned_relationships('owner', proposed)
+    hierarchy_after = set(atlas.get_pattern_hierarchy_graph().edges)
+    assert hierarchy_before - hierarchy_after == set(summary.hierarchy_removed)
+    assert hierarchy_after - hierarchy_before == set(summary.hierarchy_introduced)
+    assert hierarchy_after == {
+        ('parent', 'declared'), ('parent', 'peer'), ('parent', 'manual'),
+        ('parent', 'new'),
+    }
+    for target, occurrence in (
+        ('declared', {'origin': 'declaration', 'relationship_type': 'parent_of'}),
+        ('peer', {'origin': 'owned', 'owner': 'peer', 'relationship_type': 'parent_of'}),
+        ('manual', {'origin': 'explicit', 'relationship_type': 'parent_of'}),
+    ):
+        assert atlas.graph.edges['parent', target]['relationships'] == [occurrence]
+    assert ('old', 'parent_of') not in atlas.get_relationships('parent')
+    assert ('old', 'references') in atlas.get_relationships('parent')
+    assert atlas.query('needle') == query_before
+
+    repeat = atlas.preview_owned_relationship_replacement('owner', proposed)
+    assert repeat is not None
+    assert repeat.retained == tuple(proposed)
+    assert not (repeat.removed or repeat.introduced)
+    assert not (repeat.hierarchy_removed or repeat.hierarchy_introduced)
+    reconciled = copy.deepcopy(atlas.graph)
+    assert atlas.replace_owned_relationships('owner', proposed)
+    assert nx.utils.graphs_equal(atlas.graph, reconciled)
+
+
+@pytest.mark.parametrize(('record', 'key', 'endpoint'), [
+    ('child', 'parents', 'parent'),
+    ('parent', 'children', 'child'),
+])
+def test_preview_preserves_pending_hierarchy_iterator(record, key, endpoint):
+    atlas = ATLASEngine()
+    assert atlas.add_pattern('parent', {})
+    assert atlas.add_pattern('child', {})
+    atlas.patterns[record][key] = iter([endpoint])
+
+    proposed = [('parent', 'child', 'references')]
+    summary = atlas.preview_owned_relationship_replacement('owner', proposed)
+    assert summary is not None
+    assert summary.introduced == tuple(proposed)
+    assert not (summary.hierarchy_removed or summary.hierarchy_introduced)
+    assert not atlas.graph.has_edge('parent', 'child')
+
+    with pytest.raises(TypeError, match='one-shot declarations'):
+        atlas.preview_owned_relationship_replacement(
+            'owner', [('parent', 'child', 'parent_of')],
+        )
+
+    assert atlas.replace_owned_relationships('owner', proposed)
+    assert atlas.graph.edges['parent', 'child']['relationships'] == [
+        {'origin': 'declaration', 'relationship_type': 'parent_of'},
+        {'origin': 'owned', 'owner': 'owner', 'relationship_type': 'references'},
+    ]
+
+
+@pytest.mark.parametrize('invalid', [
+    ('missing', 'old', 'parent_of'), ('parent', 'missing', 'parent_of'),
+])
+def test_owned_replacement_missing_endpoint_leaves_graph_and_next_query_unchanged(invalid):
+    atlas = ATLASEngine()
+    for name in ('parent', 'old', 'new'):
+        assert atlas.add_pattern(name, {'qkit': ['needle']})
+    assert atlas.replace_owned_relationships(
+        'owner', [('parent', 'old', 'parent_of')],
+    )
+
+    query_before = copy.deepcopy(atlas.query('needle'))
+    graph_before = copy.deepcopy(atlas.graph)
+    metrics_before = atlas.metrics.copy()
+    proposed = [('parent', 'new', 'parent_of'), invalid]
+    assert atlas.preview_owned_relationship_replacement('owner', proposed) is None
+    assert not atlas.replace_owned_relationships('owner', proposed)
+    assert nx.utils.graphs_equal(atlas.graph, graph_before)
+    assert atlas.metrics == metrics_before
+    assert atlas.query('needle') == query_before
+    assert atlas.get_relationships('parent') == [('old', 'parent_of')]
+    assert set(atlas.get_pattern_hierarchy_graph().edges) == {('parent', 'old')}
+
+
+def test_preview_reports_when_an_owned_edge_shadows_unmanaged_hierarchy():
+    atlas = ATLASEngine()
+    assert atlas.add_pattern('parent', {})
+    assert atlas.add_pattern('child', {})
+    atlas.graph.add_edge('parent', 'child', relationship_type='parent_of')
+    proposed = [('parent', 'child', 'references')]
+
+    summary = atlas.preview_owned_relationship_replacement('owner', proposed)
+    assert summary is not None
+    assert summary.hierarchy_removed == (('parent', 'child'),)
+    assert not summary.hierarchy_introduced
+    assert set(atlas.get_pattern_hierarchy_graph().edges) == {('parent', 'child')}
+    assert atlas.replace_owned_relationships('owner', proposed)
+    assert not set(atlas.get_pattern_hierarchy_graph().edges)
+
+
 @pytest.mark.parametrize('formats', [
     ('graphml', 'json', 'gexf'), ('json', 'gexf', 'graphml'),
 ])
