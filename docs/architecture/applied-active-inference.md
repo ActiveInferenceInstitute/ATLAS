@@ -60,7 +60,7 @@ repositories, and where it does not. Every claim below refers to the code in
   annotation surface. Generative-model specification belongs to
   [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation)
   (see its
-  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration));
+  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/docs/gnn/integration));
   the shared controlled vocabulary belongs to
   [Active_Inference_Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology);
   the domain ontology of scientific entities and interaction motifs belongs to
