@@ -6,7 +6,7 @@ for information and leverages the latent information in such requests.
 """
 
 import logging
-from typing import Dict, List, Any, Optional, Set, Iterable
+from typing import Dict, List, Any, Optional, Set, Iterable, Tuple
 from datetime import datetime
 import uuid
 from enum import Enum
@@ -160,9 +160,13 @@ class iQuery:
         """Mark the query as started."""
         try:
             if self.status == QueryStatus.PENDING:
+                started_at = datetime.now()
+                state = self._compute_result_state(
+                    self.results, self.execution_time
+                )
                 self.status = QueryStatus.EXECUTING
-                self.started_at = datetime.now()
-                self._refresh_result_state()
+                self.started_at = started_at
+                self._apply_result_state(state)
                 logger.info(f"Started execution of iQuery {self.id}")
                 return True
             return False
@@ -184,15 +188,23 @@ class iQuery:
         """
         try:
             if self.status == QueryStatus.EXECUTING:
-                self.status = QueryStatus.COMPLETED
-                self.completed_at = datetime.now()
-
+                completed_at = datetime.now()
+                execution_time = self.execution_time
                 if self.started_at:
-                    self.execution_time = (
-                        self.completed_at - self.started_at
+                    execution_time = (
+                        completed_at - self.started_at
                     ).total_seconds()
+                pending = list(results) if results is not None else []
+                combined = [*self.results, *pending]
+                state = self._compute_result_state(
+                    combined, execution_time
+                )
 
-                self._add_results(results if results is not None else ())
+                self.status = QueryStatus.COMPLETED
+                self.completed_at = completed_at
+                self.execution_time = execution_time
+                self.results.extend(pending)
+                self._apply_result_state(state)
 
                 logger.info(
                     f"Completed iQuery {self.id} in {self.execution_time}s"
@@ -214,16 +226,19 @@ class iQuery:
             True if query was marked as failed
         """
         try:
+            completed_at = datetime.now()
+            execution_time = self.execution_time
+            if self.started_at:
+                execution_time = (
+                    completed_at - self.started_at
+                ).total_seconds()
+            state = self._compute_result_state(self.results, execution_time)
+
             self.status = QueryStatus.FAILED
             self.error_message = error_message
-            self.completed_at = datetime.now()
-
-            if self.started_at:
-                self.execution_time = (
-                    self.completed_at - self.started_at
-                ).total_seconds()
-
-            self._refresh_result_state()
+            self.completed_at = completed_at
+            self.execution_time = execution_time
+            self._apply_result_state(state)
 
             logger.error(f"iQuery {self.id} failed: {error_message}")
             return True
@@ -235,15 +250,20 @@ class iQuery:
         """Cancel the query execution."""
         try:
             if self.status in [QueryStatus.PENDING, QueryStatus.EXECUTING]:
-                self.status = QueryStatus.CANCELLED
-                self.completed_at = datetime.now()
-
+                completed_at = datetime.now()
+                execution_time = self.execution_time
                 if self.started_at:
-                    self.execution_time = (
-                        self.completed_at - self.started_at
+                    execution_time = (
+                        completed_at - self.started_at
                     ).total_seconds()
+                state = self._compute_result_state(
+                    self.results, execution_time
+                )
 
-                self._refresh_result_state()
+                self.status = QueryStatus.CANCELLED
+                self.completed_at = completed_at
+                self.execution_time = execution_time
+                self._apply_result_state(state)
 
                 logger.info(f"Cancelled iQuery {self.id}")
                 return True
@@ -278,44 +298,77 @@ class iQuery:
         logger.debug(f"Cleared results for iQuery {self.id}")
 
     def _add_results(self, results: Iterable[Dict[str, Any]]) -> None:
-        """Ingest bulk and incremental results through the same index path."""
-        self.results.extend(results)
-        self._refresh_result_state()
+        """Validate and ingest results without leaving partial state."""
+        pending = list(results)
+        combined = [*self.results, *pending]
+        state = self._compute_result_state(combined, self.execution_time)
+        self.results.extend(pending)
+        self._apply_result_state(state)
 
-    def _refresh_result_state(self) -> None:
-        """Reconcile indexes and scores with the mutable result list."""
-        self.quality_score = 0.0
-        self.confidence_score = 0.0
-        self.response_entities.clear()
-        self.derived_patterns.clear()
+    def _compute_result_state(
+        self,
+        results: Iterable[Dict[str, Any]],
+        execution_time: Optional[float],
+    ) -> Tuple[Set[str], Set[str], float, float]:
+        """Compute result indexes and scores without mutating query state."""
+        result_list = list(results)
+        response_entities: Set[str] = set()
+        derived_patterns: Set[str] = set()
 
-        for result in self.results:
+        for result in result_list:
+            if not isinstance(result, dict):
+                raise TypeError(
+                    "Query results must be mappings, got "
+                    f"{type(result).__name__}"
+                )
             if 'entity_id' in result:
-                self.response_entities.add(result['entity_id'])
+                response_entities.add(result['entity_id'])
             if 'derived_patterns' in result:
-                self.derived_patterns.update(result['derived_patterns'])
+                derived_patterns.update(result['derived_patterns'])
 
-        if not self.results:
-            return
+        if not result_list:
+            return response_entities, derived_patterns, 0.0, 0.0
 
         # Keep the existing quality and confidence formulas.
-        result_count_score = min(len(self.results) / 10.0, 0.4)
-        entity_diversity_score = min(len(self.response_entities) / 5.0, 0.3)
-        pattern_discovery_score = min(len(self.derived_patterns) / 3.0, 0.2)
+        result_count_score = min(len(result_list) / 10.0, 0.4)
+        entity_diversity_score = min(len(response_entities) / 5.0, 0.3)
+        pattern_discovery_score = min(len(derived_patterns) / 3.0, 0.2)
         execution_efficiency_score = (
-            0.1 if self.execution_time and self.execution_time < 5.0 else 0.0
+            0.1 if execution_time and execution_time < 5.0 else 0.0
         )
-        self.quality_score = (
+        quality_score = (
             result_count_score + entity_diversity_score
             + pattern_discovery_score + execution_efficiency_score
         )
 
         base_confidence = 0.5
-        result_consistency = 0.3 if len(self.results) > 1 else 0.1
-        pattern_alignment = 0.2 if self.derived_patterns else 0.0
-        self.confidence_score = min(
+        result_consistency = 0.3 if len(result_list) > 1 else 0.1
+        pattern_alignment = 0.2 if derived_patterns else 0.0
+        confidence_score = min(
             base_confidence + result_consistency + pattern_alignment, 1.0
         )
+        return (
+            response_entities, derived_patterns,
+            quality_score, confidence_score
+        )
+
+    def _apply_result_state(
+        self,
+        state: Tuple[Set[str], Set[str], float, float],
+    ) -> None:
+        """Commit a previously computed result state atomically."""
+        response_entities, derived_patterns, quality, confidence = state
+        self.response_entities.clear()
+        self.response_entities.update(response_entities)
+        self.derived_patterns.clear()
+        self.derived_patterns.update(derived_patterns)
+        self.quality_score = quality
+        self.confidence_score = confidence
+
+    def _refresh_result_state(self) -> None:
+        """Reconcile indexes and scores with the mutable result list."""
+        state = self._compute_result_state(self.results, self.execution_time)
+        self._apply_result_state(state)
 
     def calculate_quality_score(self) -> float:
         """

@@ -233,7 +233,9 @@ def check_model(
     parsed = parse_gnn_formal(model)
     if parsed is None or getattr(parsed, "parse_errors", None):
         raise ConformanceError(f"{model.name} did not parse cleanly")
-    valid, errors = validate_gnn_syntax(model.read_text(encoding="utf-8"))
+    valid, errors = validate_gnn_syntax(
+        model.read_text(encoding="utf-8"), is_content=True
+    )
     if not valid:
         raise ConformanceError(f"{model.name} syntax errors: {errors!r}")
     with tempfile.TemporaryDirectory(prefix="gnn-conformance-") as output_dir:

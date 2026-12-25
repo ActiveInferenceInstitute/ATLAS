@@ -50,7 +50,9 @@ job, and `./gate measure --include-gnn` records it when a network is available.
 
 `./gate lint` selects only fatal-error codes (`.flake8`). Under flake8's full
 default selection the tree currently reports: 246 findings (top codes — E501: 88, W503: 57, E402: 48, W292: 39, E226: 7, F401: 5).
-That debt is tracked in [TO-DO.md](../../TO-DO.md) and is not a gate failure.
+That debt is tracked in [TO-DO.md](../../TO-DO.md); its recorded baseline
+inventory is in [lint-debt.md](../operations/lint-debt.md), and it is not
+a gate failure.
 
 ## Verification
 

@@ -156,6 +156,19 @@ def test_public_network_calls_reconcile_direct_mutations(
             }
 
 
+def test_directed_analysis_uses_undirected_projection(engine):
+    _declare_current_edges(engine)
+    assert engine.reconcile_graph().is_directed()
+
+    analysis = NetworkVisualizer(engine).analyze_network_structure()
+
+    assert analysis["basic_metrics"]["is_connected"] is True
+    assert analysis["clustering"]["average_clustering"] >= 0.0
+    assert analysis["clustering"]["transitivity"] >= 0.0
+    assert analysis["communities"]["community_count"] >= 1
+    assert sum(analysis["communities"]["community_sizes"]) == 4
+
+
 @pytest.mark.parametrize(("method", "kwargs"), _CALLS)
 def test_complete_network_calls_preserve_global_numpy_state(
     engine, tmp_path, method, kwargs

@@ -243,8 +243,9 @@ def render(rows: dict[str, dict | None], arms: list[tuple[str, str]]) -> str:
         "`./gate lint` selects only fatal-error codes (`.flake8`). "
         "Under flake8's full",
         f"default selection the tree currently reports: {style_debt()}.",
-        "That debt is tracked in [TO-DO.md](../../TO-DO.md) "
-        "and is not a gate failure.",
+        "That debt is tracked in [TO-DO.md](../../TO-DO.md); its recorded baseline",
+        "inventory is in [lint-debt.md](../operations/lint-debt.md), and it is not",
+        "a gate failure.",
         "",
         "## Verification",
         "",

@@ -86,3 +86,37 @@ def test_unserialisable_json_export_is_a_failure_result(tmp_path):
     integration.atlas.entities['odd'] = {'value': object()}
     result = integration.export_data_as_json(tmp_path / 'atlas.json')
     assert result['success'] is False
+
+
+def test_hidden_directory_components_are_excluded(tmp_path):
+    _write(tmp_path, {
+        'Visible.md': 'Visible.',
+        '.obsidian/Workspace.md': 'Settings.',
+        '.trash/Deleted.md': 'Deleted.',
+        '.git/README.md': 'Git.',
+        'Folder/.hidden/Note.md': 'Hidden.',
+    })
+    (tmp_path / '.obsidian').mkdir(exist_ok=True)
+    hidden_attachment = tmp_path / '.obsidian' / 'image.png'
+    hidden_attachment.write_bytes(b'png')
+    visible_attachment = tmp_path / 'image.png'
+    visible_attachment.write_bytes(b'png')
+
+    vault = ObsidianParser().parse_vault(tmp_path)
+
+    assert set(vault.notes) == {'Visible'}
+    assert vault.note_ids == {'Visible'}
+    assert vault.attachments == {visible_attachment}
+    assert vault.errors == {}
+
+
+@pytest.mark.parametrize(
+    'vault_name',
+    ['', '.', '..', '../escape', 'a/b', '/tmp/escape', '..\\escape'],
+)
+def test_export_rejects_unsafe_vault_name(tmp_path, vault_name):
+    integration = ObsidianIntegration()
+    output = tmp_path / 'out'
+    with pytest.raises(ValueError, match='vault_name'):
+        integration.export_to_vault(output, vault_name)
+    assert not output.exists()

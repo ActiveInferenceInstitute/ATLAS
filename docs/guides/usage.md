@@ -31,7 +31,7 @@ Optional extras:
 | `viz` | `matplotlib`, `seaborn`, `pandas`, `plotly`, `numpy` | `atlas.visualization` |
 | `obsidian` | `PyYAML` | `atlas.integrations.obsidian` |
 | `http` | `requests` | `HTTPPromptInterface` |
-| `test` | `pytest`, `pytest-cov`, `psutil` | the test suite |
+| `test` | `pytest`, `psutil` | the test suite |
 | `dev` | `black`, `flake8`, `mypy`, and the test tooling | contributors |
 
 ```bash

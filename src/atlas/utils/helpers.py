@@ -198,7 +198,10 @@ def calculate_metrics(values: List[Union[int, float]]) -> Dict[str, float]:
         Dictionary with metrics (mean, median, std, min, max)
     """
     if not values:
-        return {'mean': 0.0, 'median': 0.0, 'std': 0.0, 'min': 0.0, 'max': 0.0}
+        return {
+            'mean': 0.0, 'median': 0.0, 'std': 0.0,
+            'min': 0.0, 'max': 0.0, 'count': 0
+        }
 
     try:
         sorted_values = sorted(values)

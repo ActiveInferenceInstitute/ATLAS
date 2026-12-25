@@ -9,14 +9,14 @@ records ATLAS's member facts and pinned artifacts, not another identity grammar.
 | Fact | ATLAS value |
 | --- | --- |
 | Gate | [`./gate`](../../gate) |
-| Documented arms | `setup lint docs fast test gnn measure` |
+| Documented arms | `setup lint types docs fast test gnn all measure` |
 | Docs index | [`docs/documentation-index.md`](../documentation-index.md) |
 | Manuscript command | none |
 | GNN pin | [`.github/gnn-pin.json`](../../.github/gnn-pin.json) |
 
 [The sidecar](../../.aii/config.yaml) records a task per documented arm, plus the
-existing `all` aggregate. Its docs task records the docs index and absence of a
-manuscript command; its GNN task names the pin.
+existing `all` aggregate. Its `qa` task (the `docs` arm) records the docs index
+and absence of a manuscript command; its GNN task names the pin.
 
 ## Pinned canonical artifacts
 

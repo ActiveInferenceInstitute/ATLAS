@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-12-12'
+  updated: '2026-12-24'
 repo:
   name: ATLAS
   slug: atlas
@@ -100,6 +100,9 @@ tasks:
   lint:
     cmd: ./gate lint
     description: Run the lint arm (flake8 fatal-error codes).
+  types:
+    cmd: ./gate types
+    description: Run the types arm (mypy over src).
   qa:
     cmd: ./gate docs
     description: Check docs/documentation-index.md, documentation QA, the Publishing

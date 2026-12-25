@@ -6,6 +6,7 @@ systems within the ATLAS framework without requiring shared standards.
 """
 
 import logging
+import math
 from typing import Dict, Any, Optional, Callable
 from abc import ABC, abstractmethod
 import uuid
@@ -247,7 +248,8 @@ class HTTPPromptInterface(PromptInterface):
         name: Optional[str] = None,
         description: Optional[str] = None,
         input_schema: Optional[Dict[str, Any]] = None,
-        output_schema: Optional[Dict[str, Any]] = None
+        output_schema: Optional[Dict[str, Any]] = None,
+        timeout: float = 30.0
     ):
         """
         Initialize an HTTPPromptInterface.
@@ -261,13 +263,22 @@ class HTTPPromptInterface(PromptInterface):
             description: Description of what this interface does
             input_schema: Expected input data schema
             output_schema: Expected output data schema
+            timeout: Positive finite request timeout in seconds
         """
         super().__init__(
             interface_id, name, description, input_schema, output_schema
         )
+        if (
+            isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float))
+            or not math.isfinite(timeout)
+            or timeout <= 0
+        ):
+            raise ValueError("timeout must be a positive finite number")
         self.endpoint_url = endpoint_url
         self.method = method.upper()
         self.headers = headers or {}
+        self.timeout = float(timeout)
 
     def transform(
         self, data: Any, context: Optional[Dict[str, Any]] = None
@@ -278,11 +289,13 @@ class HTTPPromptInterface(PromptInterface):
 
             if self.method == "GET":
                 response = requests.get(
-                    self.endpoint_url, params=data, headers=self.headers
+                    self.endpoint_url, params=data,
+                    headers=self.headers, timeout=self.timeout
                 )
             elif self.method == "POST":
                 response = requests.post(
-                    self.endpoint_url, json=data, headers=self.headers
+                    self.endpoint_url, json=data,
+                    headers=self.headers, timeout=self.timeout
                 )
             else:
                 raise ValueError(f"Unsupported HTTP method: {self.method}")

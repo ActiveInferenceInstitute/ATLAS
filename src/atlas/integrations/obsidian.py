@@ -175,6 +175,11 @@ class ObsidianParser:
             note_id=file_path.stem
         )
 
+    @staticmethod
+    def _is_hidden_path(path: Path) -> bool:
+        """Return True when any path component is hidden."""
+        return any(part.startswith('.') for part in path.parts)
+
     def parse_vault(self, vault_path: Path) -> ObsidianVault:
         """Parse notes by vault-relative, extensionless POSIX path.
 
@@ -189,10 +194,11 @@ class ObsidianParser:
         templates_dir = vault_path / 'Templates'
 
         for md_file in sorted(vault_path.rglob('*.md')):
-            if (md_file.name.startswith('.')
-                    or templates_dir in md_file.parents):
+            if templates_dir in md_file.parents:
                 continue
             relative_path = md_file.relative_to(vault_path)
+            if self._is_hidden_path(relative_path):
+                continue
             note_id = relative_path.with_suffix('').as_posix()
             vault.note_ids.add(note_id)
             try:
@@ -211,8 +217,13 @@ class ObsidianParser:
             '.doc', '.docx'
         }
         for file_path in vault_path.rglob('*'):
-            if (file_path.is_file()
-                    and file_path.suffix.lower() in attachment_extensions):
+            if (
+                file_path.is_file()
+                and file_path.suffix.lower() in attachment_extensions
+                and not self._is_hidden_path(
+                    file_path.relative_to(vault_path)
+                )
+            ):
                 vault.attachments.add(file_path)
 
         if templates_dir.exists():
@@ -609,13 +620,42 @@ class ObsidianIntegration:
             )
         return candidates[0] if candidates else None
 
+    @staticmethod
+    def _resolve_export_vault_path(
+        output_path: Path, vault_name: str
+    ) -> Path:
+        """Resolve a single safe vault-name component under output_path."""
+        if not isinstance(vault_name, str) or not vault_name:
+            raise ValueError(
+                "vault_name must be a non-empty single path component"
+            )
+        candidate = Path(vault_name)
+        if (
+            candidate.is_absolute()
+            or len(candidate.parts) != 1
+            or candidate.parts[0] in {'.', '..'}
+            or '\\' in vault_name
+            or '\x00' in vault_name
+        ):
+            raise ValueError(
+                "vault_name must be a single safe path component: "
+                f"{vault_name!r}"
+            )
+        root = Path(output_path).resolve()
+        vault_path = (root / candidate).resolve()
+        if vault_path.parent != root:
+            raise ValueError(
+                f"vault_name escapes output directory: {vault_name!r}"
+            )
+        return vault_path
+
     def export_to_vault(self, output_path: Path,
                         vault_name: str = "ATLAS_Export",
                         include_entities: bool = True,
                         include_patterns: bool = True,
                         create_index: bool = True) -> Dict[str, Any]:
         """Export selected records using one collision-free vault path map."""
-        vault_path = output_path / vault_name
+        vault_path = self._resolve_export_vault_path(output_path, vault_name)
         vault_path.mkdir(parents=True, exist_ok=True)
         export_stats: Dict[str, Any] = {
             'files_created': 0,

@@ -271,3 +271,30 @@ def test_rejected_transitions_do_not_ingest_results_or_change_state(
     assert query.cancel_execution() is False
     assert query.start_execution() is False
     assert query.to_dict() == snapshot
+
+
+def test_invalid_result_add_is_atomic():
+    query = iQuery()
+    assert query.add_result({
+        "entity_id": "one", "derived_patterns": ["pattern"]
+    }) is True
+    snapshot = query.to_dict()
+
+    assert query.add_result({"entity_id": ["unhashable"]}) is False
+
+    assert query.results == snapshot["results"]
+    assert query.to_dict() == snapshot
+
+
+def test_invalid_complete_results_keep_executing_state(query_clock):
+    query = iQuery()
+    assert query.start_execution() is True
+    query_clock.current += timedelta(seconds=2)
+    snapshot = query.to_dict()
+
+    assert query.complete_execution(
+        [{"entity_id": ["unhashable"]}]
+    ) is False
+
+    assert query.status is QueryStatus.EXECUTING
+    assert query.to_dict() == snapshot

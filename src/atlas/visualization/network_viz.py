@@ -113,24 +113,29 @@ class NetworkVisualizer:
 
                 analysis['centrality_measures'] = centrality_measures
 
-            # Clustering analysis
-            if not graph.is_directed():
-                analysis['clustering'] = {
-                    'clustering_coefficient': nx.clustering(graph),
-                    'average_clustering': nx.average_clustering(graph),
-                    'transitivity': nx.transitivity(graph)
-                }
+            # Clustering and community algorithms need an undirected graph;
+            # use the projection so directed topologies still get metrics.
+            undirected_graph = (
+                graph.to_undirected() if graph.is_directed() else graph
+            )
+            analysis['clustering'] = {
+                'clustering_coefficient': nx.clustering(undirected_graph),
+                'average_clustering': nx.average_clustering(
+                    undirected_graph
+                ),
+                'transitivity': nx.transitivity(undirected_graph)
+            }
 
             # Community detection
-            if not graph.is_directed() and graph.number_of_nodes() > 1:
+            if undirected_graph.number_of_nodes() > 1:
                 try:
                     communities = nx.community.greedy_modularity_communities(
-                        graph
+                        undirected_graph
                     )
                     analysis['communities'] = {
                         'community_count': len(communities),
                         'modularity': nx.community.modularity(
-                            graph, communities
+                            undirected_graph, communities
                         ),
                         'community_sizes': [len(c) for c in communities]
                     }
