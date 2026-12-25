@@ -35,7 +35,7 @@ retain the member conformance arm. [Accepted lead custody](https://github.com/Ac
 ```text
 record-identity.schema.json  84f6c4df6efc3f15f0d8a9a05c8aabd0cbdc08b0f4feac5fcc8ae860a81e306b
 identity.py  847328ff163fa90c869495164869caf4e83313748e8a444dbab8d4e459b11074
-gnn-pin.json  b9089b65987cd51fbe56c37a3bc38abf046e582f642c43e3b6d98f1dca937cc9
+gnn-pin.json  631d26d649fb4003600c09342897c41023081b20b61773de881c1c4dd1dc62b9
 ```
 
 ## Verification and scope
