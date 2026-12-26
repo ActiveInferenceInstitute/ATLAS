@@ -193,6 +193,26 @@ def test_directed_network_uses_undirected_projection(engine, tmp_path):
     assert sum(analysis["communities"]["community_sizes"]) == 5
 
 
+def test_nonnumeric_community_weight_preserves_directed_metrics():
+    engine = ATLASEngine()
+    engine.graph.add_edge("a", "b", weight="invalid")
+    engine.graph.add_edge("b", "a")
+
+    analysis = NetworkVisualizer(engine).analyze_network_structure()
+
+    assert "error" not in analysis
+    assert analysis["basic_metrics"] == {
+        "nodes": 2, "edges": 2, "density": 1.0, "is_connected": True,
+    }
+    assert analysis["centrality_measures"]["closeness_centrality"] == {
+        "a": 1.0, "b": 1.0,
+    }
+    assert analysis["communities"] == {"error": "Community detection failed"}
+    assert analysis["paths"] == {"average_shortest_path": 1.0}
+    assert engine.graph["a"]["b"]["weight"] == "invalid"
+    assert "weight" not in engine.graph["b"]["a"]
+
+
 @pytest.mark.parametrize(
     "method", ["analyze_network_structure", "export_network_analysis"]
 )

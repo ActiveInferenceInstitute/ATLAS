@@ -2,6 +2,7 @@
 or per record, while unexpected errors propagate instead of being recorded."""
 
 import os
+from pathlib import Path
 
 
 import pytest
@@ -132,3 +133,40 @@ def test_export_rejects_absolute_vault_name(tmp_path):
 
     assert not output.exists()
     assert not escape.exists()
+
+
+@pytest.mark.parametrize('sync_mode', ['export', 'bidirectional'])
+def test_sync_exports_to_current_directory_via_parent_alias(
+    tmp_path, monkeypatch, sync_mode
+):
+    subdir = tmp_path / 'subdir'
+    subdir.mkdir()
+    _write(tmp_path, {'Note.md': 'Content.'})
+    monkeypatch.chdir(tmp_path)
+    integration = ObsidianIntegration()
+
+    stats = integration.sync_vault(Path('subdir/..'), sync_mode=sync_mode)
+
+    assert stats['mode'] == sync_mode
+    assert stats['export_stats']['errors'] == []
+    assert (tmp_path / 'README.md').is_file()
+    assert not (subdir / 'README.md').exists()
+    if sync_mode == 'bidirectional':
+        assert stats['import_stats']['entities_created'] == 1
+        assert stats['export_stats']['entities_exported'] == 1
+    else:
+        assert stats['import_stats'] == {}
+
+
+def test_sync_export_still_rejects_escaping_named_symlink(tmp_path):
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    parent = tmp_path / 'parent'
+    parent.mkdir()
+    vault = parent / 'vault'
+    vault.symlink_to(outside, target_is_directory=True)
+
+    with pytest.raises(ValueError, match='vault_name escapes'):
+        ObsidianIntegration().sync_vault(vault, sync_mode='export')
+
+    assert not (outside / 'README.md').exists()

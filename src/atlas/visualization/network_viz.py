@@ -155,7 +155,8 @@ class NetworkVisualizer:
                         ),
                         'community_sizes': [len(c) for c in communities]
                     }
-                except GRAPH_ANALYSIS_ERRORS:
+                except (TypeError, *GRAPH_ANALYSIS_ERRORS):
+                    # Invalid weights do not invalidate unweighted metrics.
                     analysis['communities'] = {
                         'error': 'Community detection failed'
                     }
