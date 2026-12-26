@@ -28,6 +28,7 @@ tree is for and how to verify it — is [`README.md`](README.md).
 | [`metadata.md`](reference/metadata.md) | The `.aii` sidecar, field by field, against the InstituteOS schema. |
 | [`quickstart.md`](guides/quickstart.md) | Repository quickstart (clone, inspect, validate, contribute). |
 | [`gate.md`](operations/gate.md) | The gate: arms, CI mapping, and how to refresh the measured page. |
+| [`lint-debt.md`](operations/lint-debt.md) | Baseline inventory and dispositions for non-gated default-flake8 findings. |
 | [`workflows/publishing.md`](workflows/publishing.md) | ATLAS's Publishing contract pointer, member facts, and pinned artifact digests. |
 
 ## Gate and CI

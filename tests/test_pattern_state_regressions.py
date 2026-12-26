@@ -410,3 +410,26 @@ def test_single_pattern_analysis_still_reconciles_mutable_topology(
     pattern.children.clear()
     getattr(engine, method)(*args)
     assert not engine.pattern_graph.edges
+
+
+def test_cluster_cache_invalidates_after_registry_and_hierarchy_changes():
+    parent = Pattern(pattern_id="parent", qkit=["q"])
+    child = Pattern(pattern_id="child", qkit=["q"])
+    engine = _engine(parent, child)
+
+    assert engine.get_statistics()["cluster_count"] == 0
+    clusters = engine.detect_pattern_clusters(0.8)
+    assert list(clusters.values()) == [{"parent", "child"}]
+    snapshot = deepcopy(clusters)
+    assert engine.get_statistics()["cluster_count"] == len(clusters)
+
+    assert engine.add_pattern(Pattern(pattern_id="extra", qkit=["q"]))
+    assert engine.get_statistics()["cluster_count"] == 0
+    assert clusters == snapshot
+
+    fresh_clusters = engine.detect_pattern_clusters(0.8)
+    assert list(fresh_clusters.values()) == [{"parent", "child", "extra"}]
+    assert clusters == snapshot
+    assert engine.get_statistics()["cluster_count"] > 0
+    parent.children.append("child")
+    assert engine.get_statistics()["cluster_count"] == 0

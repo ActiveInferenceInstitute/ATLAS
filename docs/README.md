@@ -12,6 +12,7 @@ before you commit.
 | [`overview.md`](architecture/overview.md) | What ATLAS is, its classification and status, ecosystem context, and license. |
 | [`quickstart.md`](guides/quickstart.md) | Clone, inspect, validate, and contribute. |
 | [`gate.md`](operations/gate.md) | The gate: one entry point for lint, docs, fast, full, and GNN conformance checks. |
+| [`lint-debt.md`](operations/lint-debt.md) | Baseline inventory and dispositions for non-gated default-flake8 findings. |
 | [`architecture.md`](architecture/architecture.md) | Module map and design of the `atlas` package. |
 | [`api.md`](reference/api.md) | Public API, class by class. |
 | [`usage.md`](guides/usage.md) | Install, quick start, and a walkthrough with verified snippets. |

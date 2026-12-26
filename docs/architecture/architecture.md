@@ -85,5 +85,5 @@ engine:
 Core: `networkx`. Optional extras, all declared in
 [`pyproject.toml`](../../pyproject.toml): `viz` (`matplotlib`, `seaborn`,
 `pandas`, `plotly`, `numpy`), `obsidian` (`PyYAML`), `http` (`requests`),
-`test` (`pytest`, `pytest-cov`, `psutil`), and `dev` (`black`, `flake8`,
+`test` (`pytest`, `psutil`), and `dev` (`black`, `flake8`,
 `mypy`, plus the test tooling).

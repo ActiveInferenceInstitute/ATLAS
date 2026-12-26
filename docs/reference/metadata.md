@@ -8,7 +8,7 @@ category, status, ecosystem links, tags).[3]
 The sidecar follows the `aii-sidecar/v1` schema and is validated by the
 `aii_platform` package: `python -m aii_platform.aii_sidecar.validate .
 --completeness`.[3] This page documents the fields present in this repository's
-`.aii/config.yaml` as of 2026-12-12.
+`.aii/config.yaml` as of 2026-12-24.
 
 ## Field reference
 
@@ -16,7 +16,7 @@ The sidecar follows the `aii-sidecar/v1` schema and is validated by the
 | --- | --- | --- |
 | `schema` | Sidecar schema identifier | `aii-sidecar/v1` |
 | `meta.sidecar_version` | Sidecar spec version | `1.2.1` |
-| `meta.updated` | Last sidecar update | `2026-12-12` |
+| `meta.updated` | Last sidecar update | `2026-12-24` |
 | `repo.name` / `slug` | Repository name and slug | `ATLAS` / `atlas` |
 | `repo.full_name` | GitHub full name | `ActiveInferenceInstitute/ATLAS` |
 | `repo.description` | Curated one-line description | `Knowledge management system and project materials repository of the Active Inference Institute.` |
@@ -33,7 +33,7 @@ The sidecar follows the `aii-sidecar/v1` schema and is validated by the
 | `provenance.current_release` / `releases_manifest` | Release metadata | absent |
 | `instituteos.tags` | Tags | `atlas`, `knowledge-management`, `python` |
 | `capabilities` | Declared capabilities | `python`, `knowledge-management`, `documentation`, `python-package`, `tested`, `ci`, `citation` |
-| `tasks` | Portable runnable ops | `inventory` (`git ls-files`), `validate` (sidecar schema validation), `setup` (`./gate setup`), `lint` (`./gate lint`), `qa` (`./gate docs`), `fast` (`./gate fast`), `test` (`./gate test`), `gnn` (`./gate gnn`), `all` (`./gate all`), `measure` (`./gate measure`) |
+| `tasks` | Portable runnable ops | `inventory` (`git ls-files`), `validate` (sidecar schema validation), `setup` (`./gate setup`), `lint` (`./gate lint`), `types` (`./gate types`), `qa` (`./gate docs`), `fast` (`./gate fast`), `test` (`./gate test`), `gnn` (`./gate gnn`), `all` (`./gate all`), `measure` (`./gate measure`) |
 | `docs` | Declared paths under `.aii/` | `docs/README.md`, `README.md`, `AGENTS.md`, `docs/INTEGRATION.md`, `docs/AGENTS.md` |
 
 ## Validation

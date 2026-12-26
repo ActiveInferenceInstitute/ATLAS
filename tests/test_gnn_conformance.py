@@ -35,7 +35,8 @@ def _parse_ok(model):
     return _Parsed()
 
 
-def _syntax_ok(content):
+def _syntax_ok(content, *, is_content=False):
+    assert is_content is True
     return True, []
 
 

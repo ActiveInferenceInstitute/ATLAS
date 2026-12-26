@@ -51,9 +51,10 @@ acceptance. Their five standalone entry points are retained.
 
 `./gate types` runs `mypy src --ignore-missing-imports` with the settings in
 `[tool.mypy]` of `pyproject.toml`: mypy's defaults plus `check_untyped_defs`,
-so the bodies of unannotated functions are checked as well. `--strict`
-(requiring annotations on every function) is not enabled; raising the baseline
-further is a separate, evidence-backed change.
+`disallow_untyped_defs`, and `disallow_incomplete_defs`, so the bodies of
+unannotated functions are checked and new functions require complete
+annotations. `--strict` is not enabled; raising the baseline further is a
+separate, evidence-backed change.
 
 ## Lint scope
 
@@ -61,7 +62,8 @@ further is a separate, evidence-backed change.
 `src tests scripts`. The source cleanup and passing fatal-code arm do not certify
 flake8's full default selection. Historical counts in
 [`_generated/GATE.md`](../_generated/GATE.md) describe their recorded source, not
-the current tree; remaining style debt is tracked in
+the current tree; the recorded baseline inventory and per-bucket dispositions
+live in [`lint-debt.md`](lint-debt.md), and remaining work is tracked in
 [`../TO-DO.md`](../../TO-DO.md). Do not widen the gate without a new measured baseline.
 
 ## CI
@@ -76,7 +78,7 @@ the contract for when hosted CI returns.
 
 | Job key | Display name | Runs |
 | --- | --- | --- |
-| `gate` | `gate (python 3.12)`, `gate (python 3.13)`, `gate (python 3.14)` | `./gate setup`, `./gate lint`, `./gate test` — one checkout, one install |
+| `gate` | `gate (python 3.12)`, `gate (python 3.13)`, `gate (python 3.14)` | `./gate setup`, `./gate lint`, `./gate types`, `./gate test` — one checkout, one install |
 | `docs` | `docs` | `./gate docs` with the runner's Python and Ruby |
 | `gnn-conformance` | `gnn conformance (pinned)` | `./gate gnn` on Python 3.12 |
 

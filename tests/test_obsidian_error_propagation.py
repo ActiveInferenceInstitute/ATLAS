@@ -2,6 +2,7 @@
 or per record, while unexpected errors propagate instead of being recorded."""
 
 import os
+from pathlib import Path
 
 
 import pytest
@@ -86,3 +87,102 @@ def test_unserialisable_json_export_is_a_failure_result(tmp_path):
     integration.atlas.entities['odd'] = {'value': object()}
     result = integration.export_data_as_json(tmp_path / 'atlas.json')
     assert result['success'] is False
+
+
+def test_hidden_directory_components_are_excluded(tmp_path):
+    _write(tmp_path, {
+        'Visible.md': 'Visible.',
+        '.obsidian/Workspace.md': 'Settings.',
+        '.trash/Deleted.md': 'Deleted.',
+        '.git/README.md': 'Git.',
+        'Folder/.hidden/Note.md': 'Hidden.',
+    })
+    (tmp_path / '.obsidian').mkdir(exist_ok=True)
+    hidden_attachment = tmp_path / '.obsidian' / 'image.png'
+    hidden_attachment.write_bytes(b'png')
+    visible_attachment = tmp_path / 'image.png'
+    visible_attachment.write_bytes(b'png')
+
+    vault = ObsidianParser().parse_vault(tmp_path)
+
+    assert set(vault.notes) == {'Visible'}
+    assert vault.note_ids == {'Visible'}
+    assert vault.attachments == {visible_attachment}
+    assert vault.errors == {}
+
+
+@pytest.mark.parametrize(
+    'vault_name',
+    ['', '.', '..', '../escape', 'a/b', '..\\escape'],
+)
+def test_export_rejects_unsafe_vault_name(tmp_path, vault_name):
+    integration = ObsidianIntegration()
+    output = tmp_path / 'out'
+    with pytest.raises(ValueError, match='vault_name'):
+        integration.export_to_vault(output, vault_name)
+    assert not output.exists()
+
+
+def test_export_rejects_absolute_vault_name(tmp_path):
+    integration = ObsidianIntegration()
+    output = tmp_path / 'out'
+    escape = tmp_path / 'escape'
+
+    with pytest.raises(ValueError, match='vault_name'):
+        integration.export_to_vault(output, str(escape))
+
+    assert not output.exists()
+    assert not escape.exists()
+
+
+@pytest.mark.parametrize('sync_mode', ['export', 'bidirectional'])
+def test_sync_exports_to_current_directory_via_parent_alias(
+    tmp_path, monkeypatch, sync_mode
+):
+    subdir = tmp_path / 'subdir'
+    subdir.mkdir()
+    _write(tmp_path, {'Note.md': 'Content.'})
+    monkeypatch.chdir(tmp_path)
+    integration = ObsidianIntegration()
+
+    stats = integration.sync_vault(Path('subdir/..'), sync_mode=sync_mode)
+
+    assert stats['mode'] == sync_mode
+    assert stats['export_stats']['errors'] == []
+    assert (tmp_path / 'README.md').is_file()
+    assert not (subdir / 'README.md').exists()
+    if sync_mode == 'bidirectional':
+        assert stats['import_stats']['entities_created'] == 1
+        assert stats['export_stats']['entities_exported'] == 1
+    else:
+        assert stats['import_stats'] == {}
+
+
+@pytest.mark.parametrize('sync_mode', ['export', 'bidirectional'])
+@pytest.mark.parametrize('create_file', [False, True], ids=['missing', 'file'])
+def test_sync_rejects_invalid_parent_alias(
+    tmp_path, monkeypatch, sync_mode, create_file
+):
+    child = tmp_path / 'child'
+    if create_file:
+        child.write_text('Not a directory.', encoding='utf-8')
+    monkeypatch.chdir(tmp_path)
+
+    with pytest.raises(ValueError, match='Invalid vault path'):
+        ObsidianIntegration().sync_vault(Path('child/..'), sync_mode=sync_mode)
+
+    assert list(tmp_path.iterdir()) == ([child] if create_file else [])
+
+
+def test_sync_export_still_rejects_escaping_named_symlink(tmp_path):
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    parent = tmp_path / 'parent'
+    parent.mkdir()
+    vault = parent / 'vault'
+    vault.symlink_to(outside, target_is_directory=True)
+
+    with pytest.raises(ValueError, match='vault_name escapes'):
+        ObsidianIntegration().sync_vault(vault, sync_mode='export')
+
+    assert not (outside / 'README.md').exists()
