@@ -19,6 +19,18 @@ from .common import DATA_ERRORS, GRAPH_ANALYSIS_ERRORS, NETWORK_COLORS, RENDER_E
 logger = logging.getLogger(__name__)
 
 
+def _metric_topology(graph: nx.Graph, *, undirected: bool = False) -> nx.Graph:
+    """Copy node IDs and weighted edges without carrying record metadata."""
+    topology = nx.Graph() if undirected else graph.__class__()
+    topology.add_nodes_from(graph)
+    for source, target, data in graph.edges(data=True):
+        if 'weight' in data:
+            topology.add_edge(source, target, weight=data['weight'])
+        else:
+            topology.add_edge(source, target)
+    return topology
+
+
 class NetworkVisualizer:
     """
     Advanced network visualization and analysis for ATLAS systems.
@@ -52,10 +64,16 @@ class NetworkVisualizer:
             raise ValueError("ATLAS engine not provided")
 
         try:
-            graph = self.atlas_engine.reconcile_graph()
+            source_graph = self.atlas_engine.reconcile_graph()
 
-            if not graph.nodes():
+            if not source_graph.nodes():
                 return {'error': 'No nodes in graph'}
+
+            # Closeness may copy a directed graph when reversing it.
+            graph = (
+                _metric_topology(source_graph)
+                if source_graph.is_directed() else source_graph
+            )
 
             analysis = {
                 'basic_metrics': {
@@ -113,10 +131,8 @@ class NetworkVisualizer:
 
                 analysis['centrality_measures'] = centrality_measures
 
-            # Clustering and community algorithms need an undirected graph;
-            # use the projection so directed topologies still get metrics.
             undirected_graph = (
-                graph.to_undirected() if graph.is_directed() else graph
+                nx.Graph(graph) if graph.is_directed() else graph
             )
             analysis['clustering'] = {
                 'clustering_coefficient': nx.clustering(undirected_graph),
@@ -130,12 +146,12 @@ class NetworkVisualizer:
             if undirected_graph.number_of_nodes() > 1:
                 try:
                     communities = nx.community.greedy_modularity_communities(
-                        undirected_graph
+                        undirected_graph, weight='weight'
                     )
                     analysis['communities'] = {
                         'community_count': len(communities),
                         'modularity': nx.community.modularity(
-                            undirected_graph, communities
+                            undirected_graph, communities, weight='weight'
                         ),
                         'community_sizes': [len(c) for c in communities]
                     }
@@ -208,7 +224,10 @@ class NetworkVisualizer:
             elif centrality_type == 'betweenness':
                 centrality = nx.betweenness_centrality(graph)
             elif centrality_type == 'closeness':
-                centrality = nx.closeness_centrality(graph)
+                topology = (
+                    _metric_topology(graph) if graph.is_directed() else graph
+                )
+                centrality = nx.closeness_centrality(topology)
             elif centrality_type == 'eigenvector':
                 try:
                     centrality = nx.eigenvector_centrality(
@@ -344,21 +363,20 @@ class NetworkVisualizer:
                 )
                 return fig
 
-            # Convert to undirected for community detection
-            if graph.is_directed():
-                undirected_graph = graph.to_undirected()
-            else:
-                undirected_graph = graph
+            undirected_graph = (
+                _metric_topology(graph, undirected=True)
+                if graph.is_directed() else graph
+            )
 
             # Detect communities
             try:
                 communities = list(
                     nx.community.greedy_modularity_communities(
-                        undirected_graph
+                        undirected_graph, weight='weight'
                     )
                 )
                 modularity = nx.community.modularity(
-                    undirected_graph, communities
+                    undirected_graph, communities, weight='weight'
                 )
             except GRAPH_ANALYSIS_ERRORS:
                 ax1.text(
@@ -422,11 +440,12 @@ class NetworkVisualizer:
                 try:
                     temp_communities = (
                         nx.community.greedy_modularity_communities(
-                            undirected_graph, resolution=resolution
+                            undirected_graph, weight='weight',
+                            resolution=resolution
                         )
                     )
                     temp_modularity = nx.community.modularity(
-                        undirected_graph, temp_communities
+                        undirected_graph, temp_communities, weight='weight'
                     )
                     modularities.append(temp_modularity)
                     community_counts.append(len(temp_communities))

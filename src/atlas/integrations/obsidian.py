@@ -1015,6 +1015,10 @@ class ObsidianIntegration:
             sync_stats['import_stats'] = self.import_vault(vault_path)
 
         if sync_mode in ["export", "bidirectional"]:
+            # Resolve "." to a named directory without bypassing containment
+            # validation for explicitly named vaults (including symlinks).
+            if not vault_path.name:
+                vault_path = vault_path.resolve()
             sync_stats['export_stats'] = self.export_to_vault(
                 vault_path.parent, vault_path.name
             )

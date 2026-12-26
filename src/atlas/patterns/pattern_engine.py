@@ -493,7 +493,8 @@ class PatternEngine:
         """Clear internal caches."""
         self._inheritance_cache.clear()
         self._similarity_cache.clear()
-        self.pattern_clusters.clear()
+        # Callers may still hold a previous cluster result.
+        self.pattern_clusters = defaultdict(set)
 
     def get_statistics(self) -> Dict[str, Any]:
         """Get engine statistics."""

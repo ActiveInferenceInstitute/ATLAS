@@ -1,7 +1,9 @@
-"""Regression contracts for query indexing, lifecycle and current scores."""
+"""Regression contracts for query state and current-directory vault sync."""
 
+from copy import deepcopy
 from datetime import datetime, timedelta
 import json
+from pathlib import Path
 
 import pytest
 
@@ -216,6 +218,32 @@ def test_analysis_boundaries_reconcile_direct_mutable_results(
     assert_current_scores(query, *expected_scores)
 
 
+def test_failed_result_refresh_does_not_report_stale_derived_state():
+    query = iQuery()
+    assert query.add_result({
+        "entity_id": "old", "derived_patterns": ["old-pattern"]
+    }) is True
+    assert_current_scores(query, 0.5, 0.8)
+    query.results[:] = [{"entity_id": ["unhashable"]}]
+    results = deepcopy(query.results)
+
+    statistics = query.get_statistics()
+    payload = query.to_dict()
+
+    assert statistics["result_count"] == 1
+    assert statistics["response_entity_count"] == 0
+    assert statistics["derived_pattern_count"] == 0
+    assert statistics["quality_score"] == 0.0
+    assert statistics["confidence_score"] == 0.0
+    assert payload["statistics"] == statistics
+    assert payload["response_entities"] == []
+    assert payload["derived_patterns"] == []
+    assert payload["results"] == results
+
+    query.results[0]["entity_id"] = "repaired"
+    assert query.to_dict()["response_entities"] == ["repaired"]
+
+
 @pytest.mark.parametrize("empty_results", [False, True])
 def test_restoration_rebuilds_legacy_stale_indexes_and_scores(
     query_clock, empty_results
@@ -265,7 +293,7 @@ def test_rejected_transitions_do_not_ingest_results_or_change_state(
     query_clock.current += timedelta(seconds=2)
     assert query.complete_execution() is True
     assert_current_scores(query, 0.0, 0.0)
-    snapshot = query.to_dict()
+    snapshot = deepcopy(query.to_dict())
 
     assert query.complete_execution([{"entity_id": "ignored"}]) is False
     assert query.cancel_execution() is False
@@ -278,7 +306,7 @@ def test_invalid_result_add_is_atomic():
     assert query.add_result({
         "entity_id": "one", "derived_patterns": ["pattern"]
     }) is True
-    snapshot = query.to_dict()
+    snapshot = deepcopy(query.to_dict())
 
     assert query.add_result({"entity_id": ["unhashable"]}) is False
 
@@ -290,7 +318,7 @@ def test_invalid_complete_results_keep_executing_state(query_clock):
     query = iQuery()
     assert query.start_execution() is True
     query_clock.current += timedelta(seconds=2)
-    snapshot = query.to_dict()
+    snapshot = deepcopy(query.to_dict())
 
     assert query.complete_execution(
         [{"entity_id": ["unhashable"]}]
@@ -298,3 +326,44 @@ def test_invalid_complete_results_keep_executing_state(query_clock):
 
     assert query.status is QueryStatus.EXECUTING
     assert query.to_dict() == snapshot
+
+
+def test_fail_execution_records_failure_with_invalid_results(query_clock):
+    query = iQuery()
+    assert query.start_execution() is True
+    assert query.add_result({"entity_id": "old"}) is True
+    query.results[0]["entity_id"] = ["unhashable"]
+    query_clock.current += timedelta(seconds=2)
+
+    assert query.fail_execution("execution failed") is True
+
+    assert query.status is QueryStatus.FAILED
+    assert query.error_message == "execution failed"
+    assert query.completed_at == query_clock.current
+    assert query.execution_time == 2.0
+    assert query.results == [{"entity_id": ["unhashable"]}]
+
+
+@pytest.mark.parametrize("sync_mode", ["export", "bidirectional"])
+def test_obsidian_sync_exports_into_current_directory(
+    tmp_path, monkeypatch, sync_mode
+):
+    pytest.importorskip("yaml", reason="needs the obsidian extra")
+    from atlas.integrations.obsidian import ObsidianIntegration
+
+    monkeypatch.chdir(tmp_path)
+    integration = ObsidianIntegration()
+    if sync_mode == "bidirectional":
+        (tmp_path / "Source.md").write_text("# Source\n", encoding="utf-8")
+
+    stats = integration.sync_vault(Path("."), sync_mode=sync_mode)
+
+    assert stats["export_stats"]["errors"] == []
+    assert "# ATLAS Knowledge Vault" in (tmp_path / "README.md").read_text(
+        encoding="utf-8"
+    )
+    if sync_mode == "bidirectional":
+        assert stats["import_stats"]["entities_created"] == 1
+        assert stats["export_stats"]["entities_exported"] == 1
+    with pytest.raises(ValueError, match="vault_name"):
+        integration.export_to_vault(tmp_path, vault_name="")

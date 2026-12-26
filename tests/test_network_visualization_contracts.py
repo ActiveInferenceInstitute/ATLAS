@@ -3,6 +3,7 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+from threading import Lock
 
 import pytest
 
@@ -100,6 +101,7 @@ def _invoke(visualizer, method, kwargs, output_base):
                 )
             )
             assert saved["basic_metrics"] == result["basic_metrics"]
+            assert saved["communities"] == result["communities"]
             paths = result["visualizations_generated"]
             assert len(paths) == 3
             for path in paths:
@@ -156,17 +158,56 @@ def test_public_network_calls_reconcile_direct_mutations(
             }
 
 
-def test_directed_analysis_uses_undirected_projection(engine):
+def test_directed_network_uses_undirected_projection(engine, tmp_path):
+    assert engine.add_pattern(
+        "root", {**engine.patterns["root"], "metadata": Lock()}
+    )
     _declare_current_edges(engine)
     assert engine.reconcile_graph().is_directed()
 
-    analysis = NetworkVisualizer(engine).analyze_network_structure()
+    visualizer = NetworkVisualizer(engine)
+    analysis = visualizer.analyze_network_structure()
 
     assert analysis["basic_metrics"]["is_connected"] is True
-    assert analysis["clustering"]["average_clustering"] >= 0.0
-    assert analysis["clustering"]["transitivity"] >= 0.0
+    clustering = analysis["clustering"]
+    assert clustering["clustering_coefficient"] == pytest.approx({
+        "root": 1 / 3, "middle": 1, "leaf": 1, "side": 0
+    })
+    assert clustering["average_clustering"] == pytest.approx(7 / 12)
+    assert clustering["transitivity"] == pytest.approx(3 / 5)
     assert analysis["communities"]["community_count"] >= 1
     assert sum(analysis["communities"]["community_sizes"]) == 4
+
+    _invoke(
+        visualizer, "visualize_community_structure", {}, tmp_path / "network"
+    )
+    _invoke(
+        visualizer, "visualize_centrality_analysis",
+        {"centrality_type": "closeness"}, tmp_path / "network"
+    )
+
+    engine.graph.add_node("isolated", metadata=Lock())
+    analysis = visualizer.analyze_network_structure()
+    assert analysis["basic_metrics"]["is_connected"] is False
+    assert analysis["clustering"]["clustering_coefficient"]["isolated"] == 0
+    assert sum(analysis["communities"]["community_sizes"]) == 5
+
+
+@pytest.mark.parametrize(
+    "method", ["analyze_network_structure", "export_network_analysis"]
+)
+def test_weighted_community_detection_matches_reported_modularity(
+    engine, tmp_path, method
+):
+    engine.graph.add_weighted_edges_from([
+        ("root", "middle", 1), ("middle", "leaf", 10), ("leaf", "side", 1)
+    ])
+    visualizer = NetworkVisualizer(engine)
+
+    analysis = _invoke(visualizer, method, {}, tmp_path / "weighted")
+
+    assert analysis["communities"]["community_sizes"] == [4]
+    assert analysis["communities"]["modularity"] == pytest.approx(0.0)
 
 
 @pytest.mark.parametrize(("method", "kwargs"), _CALLS)

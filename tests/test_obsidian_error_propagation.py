@@ -112,7 +112,7 @@ def test_hidden_directory_components_are_excluded(tmp_path):
 
 @pytest.mark.parametrize(
     'vault_name',
-    ['', '.', '..', '../escape', 'a/b', '/tmp/escape', '..\\escape'],
+    ['', '.', '..', '../escape', 'a/b', '..\\escape'],
 )
 def test_export_rejects_unsafe_vault_name(tmp_path, vault_name):
     integration = ObsidianIntegration()
@@ -120,3 +120,15 @@ def test_export_rejects_unsafe_vault_name(tmp_path, vault_name):
     with pytest.raises(ValueError, match='vault_name'):
         integration.export_to_vault(output, vault_name)
     assert not output.exists()
+
+
+def test_export_rejects_absolute_vault_name(tmp_path):
+    integration = ObsidianIntegration()
+    output = tmp_path / 'out'
+    escape = tmp_path / 'escape'
+
+    with pytest.raises(ValueError, match='vault_name'):
+        integration.export_to_vault(output, str(escape))
+
+    assert not output.exists()
+    assert not escape.exists()

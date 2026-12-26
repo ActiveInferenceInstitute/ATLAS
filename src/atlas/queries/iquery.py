@@ -232,13 +232,12 @@ class iQuery:
                 execution_time = (
                     completed_at - self.started_at
                 ).total_seconds()
-            state = self._compute_result_state(self.results, execution_time)
 
             self.status = QueryStatus.FAILED
             self.error_message = error_message
             self.completed_at = completed_at
             self.execution_time = execution_time
-            self._apply_result_state(state)
+            self._refresh_result_state()
 
             logger.error(f"iQuery {self.id} failed: {error_message}")
             return True
@@ -366,9 +365,18 @@ class iQuery:
         self.confidence_score = confidence
 
     def _refresh_result_state(self) -> None:
-        """Reconcile indexes and scores with the mutable result list."""
-        state = self._compute_result_state(self.results, self.execution_time)
-        self._apply_result_state(state)
+        """Refresh derived state, clearing it if the results are invalid."""
+        try:
+            state = self._compute_result_state(self.results, self.execution_time)
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
+            self.response_entities.clear()
+            self.derived_patterns.clear()
+            self.quality_score = self.confidence_score = 0.0
+            logger.error(
+                f"Failed to refresh result state for iQuery {self.id}: {e}"
+            )
+        else:
+            self._apply_result_state(state)
 
     def calculate_quality_score(self) -> float:
         """
@@ -377,15 +385,8 @@ class iQuery:
         Returns:
             Quality score between 0.0 and 1.0
         """
-        try:
-            self._refresh_result_state()
-            return self.quality_score
-
-        except (TypeError, ValueError, KeyError, AttributeError) as e:
-            logger.error(
-                f"Failed to calculate quality score for iQuery {self.id}: {e}"
-            )
-            return 0.0
+        self._refresh_result_state()
+        return self.quality_score
 
     def calculate_confidence_score(self) -> float:
         """
@@ -394,20 +395,12 @@ class iQuery:
         Returns:
             Confidence score between 0.0 and 1.0
         """
-        try:
-            self._refresh_result_state()
-            return self.confidence_score
-
-        except (TypeError, ValueError, KeyError, AttributeError) as e:
-            logger.error(
-                f"Failed to calculate confidence score "
-                f"for iQuery {self.id}: {e}"
-            )
-            return 0.0
+        self._refresh_result_state()
+        return self.confidence_score
 
     def get_statistics(self) -> Dict[str, Any]:
         """Get execution and performance statistics."""
-        self.calculate_quality_score()
+        self._refresh_result_state()
         return {
             'status': self.status.value,
             'execution_time': self.execution_time,

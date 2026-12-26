@@ -419,11 +419,17 @@ def test_cluster_cache_invalidates_after_registry_and_hierarchy_changes():
 
     assert engine.get_statistics()["cluster_count"] == 0
     clusters = engine.detect_pattern_clusters(0.8)
+    assert list(clusters.values()) == [{"parent", "child"}]
+    snapshot = deepcopy(clusters)
     assert engine.get_statistics()["cluster_count"] == len(clusters)
-    engine.add_pattern(Pattern(pattern_id="extra", qkit=["q"]))
-    assert engine.get_statistics()["cluster_count"] == 0
 
-    engine.detect_pattern_clusters(0.8)
+    assert engine.add_pattern(Pattern(pattern_id="extra", qkit=["q"]))
+    assert engine.get_statistics()["cluster_count"] == 0
+    assert clusters == snapshot
+
+    fresh_clusters = engine.detect_pattern_clusters(0.8)
+    assert list(fresh_clusters.values()) == [{"parent", "child", "extra"}]
+    assert clusters == snapshot
     assert engine.get_statistics()["cluster_count"] > 0
     parent.children.append("child")
     assert engine.get_statistics()["cluster_count"] == 0
