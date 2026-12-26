@@ -1018,6 +1018,9 @@ class ObsidianIntegration:
             # Resolve directory aliases before splitting the path. Leave
             # named vaults (including symlinks) to export's containment check.
             if vault_path.name in {'', '..'}:
+                # Non-strict resolution can erase an untraversable component.
+                if vault_path.name == '..' and not vault_path.is_dir():
+                    raise ValueError(f"Invalid vault path: {vault_path}")
                 vault_path = vault_path.resolve()
             sync_stats['export_stats'] = self.export_to_vault(
                 vault_path.parent, vault_path.name

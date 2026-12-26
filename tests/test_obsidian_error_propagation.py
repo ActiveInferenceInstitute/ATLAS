@@ -158,6 +158,22 @@ def test_sync_exports_to_current_directory_via_parent_alias(
         assert stats['import_stats'] == {}
 
 
+@pytest.mark.parametrize('sync_mode', ['export', 'bidirectional'])
+@pytest.mark.parametrize('create_file', [False, True], ids=['missing', 'file'])
+def test_sync_rejects_invalid_parent_alias(
+    tmp_path, monkeypatch, sync_mode, create_file
+):
+    child = tmp_path / 'child'
+    if create_file:
+        child.write_text('Not a directory.', encoding='utf-8')
+    monkeypatch.chdir(tmp_path)
+
+    with pytest.raises(ValueError, match='Invalid vault path'):
+        ObsidianIntegration().sync_vault(Path('child/..'), sync_mode=sync_mode)
+
+    assert list(tmp_path.iterdir()) == ([child] if create_file else [])
+
+
 def test_sync_export_still_rejects_escaping_named_symlink(tmp_path):
     outside = tmp_path / 'outside'
     outside.mkdir()
