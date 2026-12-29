@@ -217,15 +217,18 @@ class iQuery:
 
     def fail_execution(self, error_message: str) -> bool:
         """
-        Mark the query as failed with an error message.
+        Mark a pending or executing query as failed with an error message.
 
         Args:
             error_message: Description of the failure
 
         Returns:
-            True if query was marked as failed
+            True if marked as failed. A terminal query is unchanged and
+            returns False.
         """
         try:
+            if self.status not in (QueryStatus.PENDING, QueryStatus.EXECUTING):
+                return False
             completed_at = datetime.now()
             execution_time = self.execution_time
             if self.started_at:

@@ -9,7 +9,7 @@ the exact command it runs; this page describes what each one covers.
 
 | Arm | Covers | Needs network |
 | --- | --- | --- |
-| `setup` | Installs the one environment the other arms share (`-e .[dev,viz,obsidian]`). | yes, first run |
+| `setup` | Installs the project in editable mode with `.[all]`, including the HTTP client and development tools. | yes, first run |
 | `lint` | `flake8` over `src`, `tests`, `scripts`, using the committed `.flake8`. | no |
 | `types` | `mypy` over `src` (missing third-party stubs ignored). | no |
 | `docs` | `scripts/docs_qa.py` (whitespace, links, same-file/cross-file heading anchors, YAML, Publishing artifact digests) and the generated-page check. | no |

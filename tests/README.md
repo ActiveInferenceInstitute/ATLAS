@@ -29,4 +29,5 @@ marker, so the default arm deselects it and the full suite still runs it.
 
 [`fixtures/`](fixtures/) holds shared fixtures. Tests that need an optional
 extra skip when it is not installed; `./gate setup` installs
-`.[dev,viz,obsidian]` so nothing skips. The suite needs no network service.
+`.[all]`, including the `http` extra for `HTTPPromptInterface`. The suite
+needs no network service.

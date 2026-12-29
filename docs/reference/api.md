@@ -126,6 +126,12 @@ prompts (`add_prompt`, `remove_prompt`); context (`set_context`,
 `calculate_confidence_score`); `get_statistics`; serialization.
 Enums: `QueryStatus`, `QueryPriority`.
 
+`start_execution()` moves a pending query to executing. Only an executing
+query can complete. `fail_execution(error_message)` and `cancel_execution()`
+accept pending and executing queries. Once completed, cancelled, or failed,
+a query rejects further lifecycle transitions with `False` and preserves
+its terminal status, timestamps, results, and original error.
+
 Incremental and bulk ingestion maintain the same derived indexes and scores.
 Direct list or nested-result mutations reconcile during scoring, statistics and
 serialization. Index sets retain their identities through reconciliation and

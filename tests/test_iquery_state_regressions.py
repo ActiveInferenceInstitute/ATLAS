@@ -301,6 +301,28 @@ def test_rejected_transitions_do_not_ingest_results_or_change_state(
     assert query.to_dict() == snapshot
 
 
+@pytest.mark.parametrize(
+    ("method", "arguments"),
+    [
+        ("complete_execution", ()),
+        ("cancel_execution", ()),
+        ("fail_execution", ("original failure",)),
+    ],
+)
+def test_late_failure_preserves_terminal_snapshot(query_clock, method, arguments):
+    query = iQuery()
+    assert query.start_execution()
+    assert query.add_result({"entity_id": "one", "derived_patterns": ["p"]})
+    query_clock.current += timedelta(seconds=2)
+    assert getattr(query, method)(*arguments)
+    snapshot = deepcopy(query.to_dict())
+
+    query_clock.current += timedelta(seconds=10)
+    for terminal in (query, iQuery.from_dict(deepcopy(snapshot))):
+        assert terminal.fail_execution("late failure") is False
+        assert terminal.to_dict() == snapshot
+
+
 def test_invalid_result_add_is_atomic():
     query = iQuery()
     assert query.add_result({
