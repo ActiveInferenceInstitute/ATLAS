@@ -33,10 +33,11 @@ Optional extras:
 | `http` | `requests` | `HTTPPromptInterface` |
 | `test` | `pytest`, `psutil` | the test suite |
 | `dev` | `black`, `flake8`, `mypy`, and the test tooling | contributors |
+| `all` | Every dependency in the other extras, including `requests` | `./gate setup` |
 
 ```bash
 pip install -e ".[viz]"
-pip install -e ".[dev,viz,obsidian]"   # what ./gate setup installs
+./gate setup   # editable install with the all extra
 ```
 
 ## Quick start
@@ -105,6 +106,10 @@ query.add_result({"answer": "..."})
 query.complete_execution()
 print(query.calculate_quality_score())
 ```
+
+Use `query.fail_execution(message)` or `query.cancel_execution()` while a
+query is pending or executing. After completion, cancellation, or failure,
+another call returns `False` and leaves the recorded outcome unchanged.
 
 ## Serialization and graph export
 

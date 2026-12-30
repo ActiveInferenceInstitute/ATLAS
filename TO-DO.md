@@ -14,6 +14,14 @@ Scope definitions:
 Completed items are marked ✓ with the implementing commit. Open / deferred
 items are listed at the end.
 
+## Query lifecycle and contributor setup
+
+- [x] Preserve terminal query state when an error handler reports a late
+  failure. Cover both live and restored queries in
+  `tests/test_iquery_state_regressions.py`.
+- [x] Include the HTTP client in `./gate setup` and check the `all` extra
+  against every individual dependency group in `tests/test_docs_qa.py`.
+
 ## Package and export identity (2026-12-16)
 
 - [x] Use the UTC date for the Python distribution and runtime version.
@@ -224,10 +232,7 @@ Landed in `0754b63`.
 
 ## Open / deferred
 
-The repository has no open GitHub issues for these items. Each entry records an
-explicit disposition instead of relying on issue-tracker visibility: scoped
-work is tracked here and in the linked inventory, and optional or owner-scoped
-work is intentionally declined until its stated trigger.
+Each entry records its disposition and any trigger for revisiting it.
 
 - Lint debt — **tracked remediation**. The unchanged `lint` arm passes its
   fatal-error selection (`E9`, `F63`, `F7`, `F82`) over `src tests scripts`.
@@ -237,15 +242,15 @@ work is intentionally declined until its stated trigger.
   with a disposition per bucket. Remove the `F401` unused imports first; do not
   widen `.flake8` before a refreshed full-default inventory establishes the
   remaining work.
-- Types — **intentionally declined as a gate change** (open decision for the
-  repository owner). `./gate types` runs `mypy src` at mypy's default
-  (non-strict) settings with missing third-party stubs ignored, and is part of
-  `./gate all` (2026-12-06: the 38 default-mode findings were annotation gaps
-  and `Optional` narrowing, fixed without behaviour change). 2026-12-08:
-  `check_untyped_defs = true` in `[tool.mypy]` (pyproject.toml) — it reported no
-  findings, so unannotated bodies are now checked. `--strict`
-  (`disallow_untyped_defs`, annotating every public function) is not planned;
-  see [`docs/operations/gate.md`](docs/operations/gate.md).
+- Types — **full `--strict` deferred**. The [types arm](docs/operations/gate.md#types-arm)
+  is part of `./gate all`. It checks `src` with missing third-party stubs
+  ignored. [`pyproject.toml`](pyproject.toml) enables `check_untyped_defs`,
+  `disallow_untyped_defs`, and `disallow_incomplete_defs`. New functions need
+  complete annotations. Enabling the remaining strict checks is a separate
+  decision for the repository owner.
+  The 2026-12-06 pass fixed 38 default-mode findings in annotations and
+  `Optional` narrowing without behaviour changes. The 2026-12-08 pass
+  reported no findings when `check_untyped_defs` was enabled.
 - GNN sentinel semantics upstream — **upstream-owned, intentionally deferred**.
   The pinned `validate_gnn_files`
   ([`scripts/gnn_conformance.py`](scripts/gnn_conformance.py)) returns `2` both

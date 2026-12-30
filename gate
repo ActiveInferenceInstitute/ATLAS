@@ -27,7 +27,7 @@ ARMS="setup lint types docs fast test gnn all measure"
 
 arm_command() {
   case "$1" in
-    setup) printf '%s\n' "$PY -m pip install --disable-pip-version-check -e '.[dev,viz,obsidian]'" ;;
+    setup) printf '%s\n' "$PY -m pip install --disable-pip-version-check -e '.[all]'" ;;
     lint)  printf '%s\n' "$PY -m flake8 src tests scripts" ;;
     types) printf '%s\n' "$PY -m mypy src --ignore-missing-imports" ;;
     docs)  printf '%s\n' "$PY scripts/docs_qa.py && $PY scripts/gate_metrics.py --check" ;;
